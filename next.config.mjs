@@ -64,7 +64,7 @@ const csp = [
 const config = {
   reactStrictMode: true,
 
-  // `next dev` otherwise writes AGENTS.md and CLAUDE.md into the project.
+  // `next dev` and `next build` otherwise write AGENTS.md and CLAUDE.md into the project (the agent rules, and the upgrade reminders switched off under experimental).
   agentRules: false,
 
   // The admin panel can be opened at admin.localhost in development (proxy.ts maps that host onto app/admin).
@@ -74,7 +74,11 @@ const config = {
 
   serverExternalPackages: [],
 
+  // Thry's component kit ships TypeScript source, so Next compiles it with the app.
+  transpilePackages: ["@thry/ui"],
+
   experimental: {
+    agentUpgrade: false,
     serverActions: {
       bodySizeLimit: "50mb",
     },
