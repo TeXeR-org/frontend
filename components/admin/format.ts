@@ -60,3 +60,11 @@ export function countryName(code: string | null | undefined): string {
 
 /** "pro" as "Pro". */
 export const title = (word: string) => (word ? word[0].toUpperCase() + word.slice(1).replace(/_/g, " ") : word);
+
+/** A time in milliseconds, at the precision that reads: "340 ms", "1.4 s", "12 s", "2 min 5 s". */
+export function ms(value: number): string {
+  if (value < 1000) return `${Math.round(value)} ms`;
+  if (value < 10_000) return `${(value / 1000).toFixed(1)} s`;
+  if (value < 60_000) return `${Math.round(value / 1000)} s`;
+  return duration(Math.round(value / 1000));
+}
