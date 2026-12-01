@@ -1,4 +1,5 @@
-import { BarChart3, BookOpen, CreditCard, FileCode, FileText, FolderOpen, Home, LayoutTemplate, ScrollText, Settings, UserCircle } from "@/components/icons";
+import { BarChart3, BookOpen, FileCode, FileText, FolderOpen, Home, LayoutTemplate, ScrollText } from "@/components/icons";
+import { settingsSections } from "@/components/essential/settings/sections";
 
 export type NavItem = { title: string; url: string; icon: typeof Home };
 export type NavGroup = { id: string; label: string; items: NavItem[] };
@@ -27,16 +28,12 @@ export const navGroups: NavGroup[] = [
   },
 ];
 
-/** Pages of the account, reached from the account menu rather than the navigation; search lists them too. */
-export const accountPages = [
-  { title: "Profile", href: "/profile", icon: UserCircle },
-  { title: "Settings", href: "/settings", icon: Settings },
-  { title: "Billing", href: "/billing", icon: CreditCard },
-];
+/** The sections of Settings, reached from the account menu rather than the navigation; search lists each of them. */
+export const accountPages = settingsSections.map((section) => ({ title: section.title, href: section.href, icon: section.icon }));
 
 /** What the sidebar's account menu lists: the account's pages when signed in, and any pages that need no account when signed out (the site has none; the app has its own Settings). */
-export const accountMenu: { signedIn: ("profile" | "settings" | "ai" | "billing")[]; signedOut: ("settings")[] } = {
-  signedIn: ["profile", "settings", "ai", "billing"],
+export const accountMenu: { signedIn: ("profile" | "settings" | "ai" | "billing" | "help")[]; signedOut: ("settings")[] } = {
+  signedIn: ["profile", "settings", "ai", "billing", "help"],
   signedOut: [],
 };
 

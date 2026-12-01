@@ -61,7 +61,7 @@ export function UsageSummary({ refreshKey, hidden = false, onNavigate }: { refre
 
   return (
     <Link
-      href="/billing"
+      href="/settings/billing"
       onClick={onNavigate}
       aria-hidden={hidden || undefined}
       tabIndex={hidden ? -1 : undefined}

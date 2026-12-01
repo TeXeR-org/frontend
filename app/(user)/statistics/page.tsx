@@ -148,7 +148,7 @@ function Report({ stats }: { stats: Statistics }) {
           }
           actions={
             <Button asChild variant="outline">
-              <Link href="/billing">
+              <Link href="/settings/billing">
                 {free ? (plansActive ? "Upgrade" : "See plans") : "Manage plan"}
                 <ArrowRight className="rtl:-scale-x-100" />
               </Link>

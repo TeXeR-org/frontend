@@ -14,8 +14,8 @@ import { Reveal, SectionHeading, Tex } from "./_shared";
 
 function Cell({ title, body, visual, className }: { title: string; body: ReactNode; visual: ReactNode; className?: string }) {
   return (
-    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-surface)] border border-line bg-card transition-colors duration-300 hover:border-foreground/20", className)}>
-      <div className="relative flex min-h-60 flex-1 items-center overflow-hidden border-b border-line bg-background/60 p-6">{visual}</div>
+    <div className={cn("group relative row-span-2 grid grid-rows-subgrid gap-0 overflow-hidden rounded-[var(--radius-surface)] border border-line bg-card transition-colors duration-300 hover:border-foreground/20", className)}>
+      <div className="relative flex min-h-60 items-center overflow-hidden border-b border-line bg-background/60 p-6">{visual}</div>
       <div className="p-6">
         <h3 className="type-large font-semibold tracking-[-0.01em]">{title}</h3>
         <p className="mt-2 type-base leading-relaxed text-muted-foreground text-pretty">{body}</p>
@@ -234,6 +234,9 @@ function LearnVisual() {
 
 /* ── Section ─────────────────────────────────────────────────────────────── */
 
+/** Each cell takes two rows of the grid, its picture and its words, and shares them with the cells beside it, so a row's dividers, titles, and descriptions start on the same line however long each description is. */
+const SLOT = "row-span-2 grid grid-rows-subgrid gap-0";
+
 export function BentoSection() {
   return (
     <section id="features" className="py-24 @min-[40rem]:py-32">
@@ -243,26 +246,26 @@ export function BentoSection() {
         </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-4 @5xl:grid-cols-3">
-          <Reveal className="@5xl:col-span-2">
+          <Reveal className={cn(SLOT, "@5xl:col-span-2")}>
             <Cell title="Your co-authors, in the same paragraph" body="Everyone types into the same file at the same time. You see where each person is, with their name on their cursor, and nobody's sentence overwrites anyone else's." visual={<CollabVisual />} />
           </Reveal>
-          <Reveal delay={0.06}>
-            <Cell title="Suggest, don't overwrite" body="Select a passage and propose a rewrite. Your co-authors accept it or reject it, and comments stay pinned to their words as the text moves around them." visual={<ReviewVisual />} />
+          <Reveal className={SLOT} delay={0.06}>
+            <Cell title="Suggest, don't overwrite" body="Propose a rewrite instead of making it. Co-authors accept or reject it, and comments stay pinned to their words." visual={<ReviewVisual />} />
           </Reveal>
-          <Reveal delay={0.06}>
-            <Cell title="Snap your notes into LaTeX" body="Photograph a whiteboard, a notebook page, or a screenshot of an equation, and get source you can paste straight into your document. PDFs work too." visual={<ConvertVisual />} />
+          <Reveal className={SLOT} delay={0.06}>
+            <Cell title="Snap your notes into LaTeX" body="Photograph a whiteboard, a notebook page, or an equation, and get LaTeX you can paste right in. PDFs work too." visual={<ConvertVisual />} />
           </Reveal>
-          <Reveal className="@5xl:col-span-2" delay={0.12}>
-            <Cell title="An assistant that asks before it touches anything" body="Ask Axya to fix a compile error, tighten a proof, or build a table from a description. It reads your project and proposes the change as a diff. Nothing moves until you accept it." visual={<AxyaVisual />} />
+          <Reveal className={cn(SLOT, "@5xl:col-span-2")} delay={0.12}>
+            <Cell title="An assistant that asks before it touches anything" body="Ask Axya to fix a compile error, tighten a proof, or build a table. It reads your project and proposes a diff, and nothing changes until you accept it." visual={<AxyaVisual />} />
           </Reveal>
-          <Reveal delay={0.18}>
-            <Cell title="GitHub, both ways" body="Link a repository and push or pull whenever you like. If someone pushed while you were writing, TeXeR has you pull first, so nothing gets clobbered." visual={<GitVisual />} />
+          <Reveal className={SLOT} delay={0.18}>
+            <Cell title="GitHub, both ways" body="Link a repository and push or pull when you like. If someone pushed meanwhile, TeXeR has you pull first, so nothing is lost." visual={<GitVisual />} />
           </Reveal>
-          <Reveal delay={0.18}>
-            <Cell title="Every version, kept" body="The whole project's history, with who changed what and when, narrowed to one file or one person if you like. Compare any version with today and bring it back in one click." visual={<HistoryVisual />} />
+          <Reveal className={SLOT} delay={0.18}>
+            <Cell title="Every version, kept" body="The whole history, by file or by person. Compare any version with today and bring it back in one click." visual={<HistoryVisual />} />
           </Reveal>
-          <Reveal delay={0.18}>
-            <Cell title="Stuck? It's explained" body="Short lessons for every corner of LaTeX, from your first document to fusion trees, each with examples compiled right on the page." visual={<LearnVisual />} />
+          <Reveal className={SLOT} delay={0.18}>
+            <Cell title="Stuck? It's explained" body="Short lessons for every corner of LaTeX, from a first document to fusion trees, with examples compiled on the page." visual={<LearnVisual />} />
           </Reveal>
         </div>
 

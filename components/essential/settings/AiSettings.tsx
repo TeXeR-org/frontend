@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Container } from "@/components/ui/container";
-import { PageHeader, SectionHeading } from "@/components/essential/layout/PageHeader";
+import { SectionHeading } from "@/components/essential/layout/PageHeader";
 import { Segmented } from "@/components/ui/segmented";
 import { DataTable, type Column } from "@/components/ui/data-table";
 import { RelativeTime } from "@/components/ui/time";
@@ -67,14 +66,12 @@ function Usage() {
   );
 }
 
-export default function AiSettingsPage() {
+/** Settings, AI: the keys and model Axya uses, then what it has used. */
+export function AiSettings() {
   return (
-    <Container>
-      <div className="flex flex-col gap-8">
-        <PageHeader title="AI" description="Your API keys, the model Axya uses, and what it has used." />
-        <AiProviderSettings />
-        <Usage />
-      </div>
-    </Container>
+    <div className="flex flex-col gap-8">
+      <AiProviderSettings />
+      <Usage />
+    </div>
   );
 }

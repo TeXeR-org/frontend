@@ -33,7 +33,7 @@ export function BlockedCard({ status, onOpenSettings, onUseLocal }: { status: Ai
         )}
         {status.upgrade && (
           <Button asChild variant="outline">
-            <Link href="/billing">Upgrade</Link>
+            <Link href="/settings/billing">Upgrade</Link>
           </Button>
         )}
         {onUseLocal && (

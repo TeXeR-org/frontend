@@ -5,9 +5,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Container } from "@/components/ui/container"
 import { SaveStatus, type SaveState } from "@/components/ui/status"
-import { PageHeader } from "@/components/essential/layout/PageHeader"
 import { Avatar } from "@/components/people/Avatar"
 import { AvatarChooser, avatarChange, initialAvatarDraft, personWithDraft, type AvatarDraft } from "@/components/people/AvatarPicker"
 import { DeleteAccount } from "@/components/essential/dashboard/DeleteAccount"
@@ -39,7 +37,8 @@ function Field({ id, label, hint, error, children, className }: { id: string; la
   )
 }
 
-export default function ProfilePage() {
+/** Settings, Profile: the name, picture, affiliation, location, and bio collaborators see, saved together; then deleting the account. */
+export function ProfileSettings() {
   const { user, refreshUser } = useAuth()
   const id = useId()
   const fromUser = (): Details => ({ name: user?.name ?? "", affiliation: user?.affiliation ?? "", location: user?.location ?? "", bio: user?.bio ?? "" })
@@ -114,21 +113,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <Container>
       <div className="flex flex-col gap-8">
-        <PageHeader
-          title="Profile"
-          description={
-            user?.createdAt ? (
-              <>
-                How collaborators see you. Member since <RelativeTime value={user.createdAt}>{joined.format(new Date(user.createdAt))}</RelativeTime>.
-              </>
-            ) : (
-              "How collaborators see you."
-            )
-          }
-        />
-
         <form onSubmit={save} className={cn(card, "flex flex-col gap-5")} noValidate aria-label="Profile">
           {/* The face sits beside the name it belongs to; Change opens the picture's choices. */}
           <div className="flex flex-col gap-5 @min-[40rem]:flex-row @min-[40rem]:items-start @min-[40rem]:gap-2">
@@ -179,8 +164,13 @@ export default function ProfilePage() {
           </div>
         </form>
 
+        {user?.createdAt && (
+          <p className="type-small text-muted-foreground">
+            Member since <RelativeTime value={user.createdAt}>{joined.format(new Date(user.createdAt))}</RelativeTime>.
+          </p>
+        )}
+
         <DeleteAccount />
       </div>
-    </Container>
   )
 }

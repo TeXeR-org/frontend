@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { ChevronDown, CreditCard, KeyRound, LayoutDashboard, LogIn, LogOut, Monitor, Moon, Settings, Sun, User, UserPlus } from "@/components/icons";
+import { ChevronDown, CreditCard, KeyRound, LayoutDashboard, LifeBuoy, LogIn, LogOut, Monitor, Moon, Settings, Sun, User, UserPlus } from "@/components/icons";
 import { Avatar } from "@/components/people/Avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,10 +34,12 @@ const THEMES = [
 
 const DESTINATIONS = {
   dashboard: { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  profile: { title: "Profile", href: "/profile", icon: User },
-  settings: { title: "Settings", href: "/settings", icon: Settings },
-  ai: { title: "AI", href: "/ai", icon: KeyRound },
-  billing: { title: "Billing", href: "/billing", icon: CreditCard },
+  // Each lands in its section of Settings, which holds them all; Settings itself opens on Appearance, the preferences most people come for.
+  profile: { title: "Profile", href: "/settings/profile", icon: User },
+  settings: { title: "Settings", href: "/settings/appearance", icon: Settings },
+  ai: { title: "AI", href: "/settings/ai", icon: KeyRound },
+  billing: { title: "Billing", href: "/settings/billing", icon: CreditCard },
+  help: { title: "Help", href: "/settings/help", icon: LifeBuoy },
 } as const;
 export type ProfileDestination = keyof typeof DESTINATIONS;
 
@@ -52,7 +54,7 @@ const separator = "mx-1.5";
  *
  * The menu: the name and address, the account's pages, the color mode, and Log out. Signed out, the trigger is a placeholder face and the menu offers Log in and Sign up.
  */
-export function ProfileMenu({ compact = false, collapsed = false, destinations = ["profile", "settings", "ai", "billing"], signedOutDestinations = [], onNavigate, className }: { compact?: boolean; /** The sidebar is closed to its rail: only the face shows. */ collapsed?: boolean; destinations?: ProfileDestination[]; /** Pages listed under Log in and Sign up while signed out, for pages that need no account. */ signedOutDestinations?: ProfileDestination[]; /** Called when a link in the menu is followed (a drawer closes itself). */ onNavigate?: () => void; className?: string }) {
+export function ProfileMenu({ compact = false, collapsed = false, destinations = ["profile", "settings", "ai", "billing", "help"], signedOutDestinations = [], onNavigate, className }: { compact?: boolean; /** The sidebar is closed to its rail: only the face shows. */ collapsed?: boolean; destinations?: ProfileDestination[]; /** Pages listed under Log in and Sign up while signed out, for pages that need no account. */ signedOutDestinations?: ProfileDestination[]; /** Called when a link in the menu is followed (a drawer closes itself). */ onNavigate?: () => void; className?: string }) {
   const { user, isInitialized, logout } = useAuth();
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(noop, () => true, () => false);

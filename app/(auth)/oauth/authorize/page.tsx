@@ -86,7 +86,7 @@ function Consent() {
       footer={
         <>
           After you answer, you go back to <span className="font-mono text-foreground">{request.redirectHost}</span>. You can disconnect it at any time in{" "}
-          <Link href="/settings" className="font-medium text-foreground underline underline-offset-4">
+          <Link href="/settings/developers" className="font-medium text-foreground underline underline-offset-4">
             Settings
           </Link>
           .

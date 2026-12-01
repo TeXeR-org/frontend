@@ -1007,7 +1007,7 @@ export function SettingsDialog({
                       <h3 className="text-base font-semibold text-foreground">Keys and models</h3>
                       <p className="type-small text-muted-foreground">
                         Axya uses your own API key. Usage is on the{" "}
-                        <a href="/ai" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
+                        <a href="/settings/ai" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
                           AI page
                         </a>
                         .

@@ -1,6 +1,6 @@
 "use client"
 
-import { RouteSkeleton } from "@/components/essential/layout/RouteSkeleton"
+import { SettingsSectionSkeleton } from "@/components/essential/settings/SettingsShell"
 import { useState, useEffect, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import { useAuth } from "@/lib/auth-context"
@@ -18,7 +18,6 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton"
-import { Container } from "@/components/ui/container"
 import { Button } from "@/components/ui/button"
 import { DataTable, asTime, type Column } from "@/components/ui/data-table"
 import { RelativeTime } from "@/components/ui/time"
@@ -26,7 +25,6 @@ import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
 import { siteConfig } from "@/config/site"
 import { PLANS, YEARLY_SAVING, formatPrice } from "@/lib/plans"
-import { PageHeader } from "@/components/essential/layout/PageHeader"
 
 function BillingContent() {
   const { user, isAuthenticated } = useAuth()
@@ -51,10 +49,10 @@ function BillingContent() {
     const canceled = searchParams.get("canceled")
     if (success === "true") {
       toast.success("Subscription activated successfully")
-      window.history.replaceState({}, "", "/billing")
+      window.history.replaceState({}, "", "/settings/billing")
     } else if (canceled === "true") {
       toast.info("Checkout was canceled")
-      window.history.replaceState({}, "", "/billing")
+      window.history.replaceState({}, "", "/settings/billing")
     }
   }, [searchParams])
 
@@ -154,11 +152,7 @@ function BillingContent() {
 
 
   return (
-    <Container>
       <div className="space-y-6">
-        {/* Header */}
-        <PageHeader title="Billing" description="Your plan, usage, and invoices." />
-
         {/* Current Plan & Usage Overview */}
         <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-3">
           <Card>
@@ -476,15 +470,13 @@ function BillingContent() {
           </CardFooter>
         </Card>
       </div>
-    </Container>
   )
 }
 
-export default function BillingPage() {
+/** Settings, Billing: the plan, what it has used this month, the card on file, and the invoices. It reads Stripe's return (?success, ?canceled) from the address, so it waits for the query. */
+export function BillingSettings() {
   return (
-    <Suspense
-      fallback={<RouteSkeleton pathname="/billing" />}
-    >
+    <Suspense fallback={<SettingsSectionSkeleton />}>
       <BillingContent />
     </Suspense>
   )
