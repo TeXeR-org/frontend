@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import { BrandMarks } from "@/components/BrandMarks";
-import { ChevronUp, CreditCard, ExternalLink, FileStack, Globe, HardDrive, LayoutDashboard, LogOut, Mail, Monitor, Moon, ScrollText, Search, Server, Sparkles, Sun, Users } from "@/components/icons";
+import { ChevronUp, CreditCard, ExternalLink, FileStack, Globe, HardDrive, KeyRound, LayoutDashboard, LogOut, Mail, Monitor, Moon, ScrollText, Search, Server, Sparkles, Sun, Terminal, Users } from "@/components/icons";
 import { Avatar } from "@/components/people/Avatar";
 import {
   DropdownMenu,
@@ -35,7 +35,7 @@ import { AdminJump, JumpButton, type JumpPage } from "./AdminJump";
 import { LoadingScreen } from "@/components/essential/status/LoadingScreen";
 import { StatusPage } from "@/components/essential/status/StatusPage";
 
-type NavItem = JumpPage & { signal?: "health" | "email" };
+type NavItem = JumpPage & { signal?: "health" | "email" | "compiling" };
 
 /** The panel's pages, grouped by what an operator comes to do: look at people, at money, at what the product holds, or at how it is running. */
 const NAV: { label: string | null; items: NavItem[] }[] = [
@@ -45,6 +45,7 @@ const NAV: { label: string | null; items: NavItem[] }[] = [
     items: [
       { to: "/users", label: "Users", icon: Users, keywords: "accounts people" },
       { to: "/sessions", label: "Sessions", icon: Globe, keywords: "sign-ins devices countries" },
+      { to: "/keys", label: "Keys", icon: KeyRound, keywords: "ai keys api keys byok providers mcp oauth tools" },
     ],
   },
   { label: "Revenue", items: [{ to: "/billing", label: "Billing", icon: CreditCard, keywords: "payments subscriptions money stripe" }] },
@@ -59,6 +60,7 @@ const NAV: { label: string | null; items: NavItem[] }[] = [
   {
     label: "Operations",
     items: [
+      { to: "/compiler", label: "Compiler", icon: Terminal, keywords: "compiles latex jobs queue client keys", signal: "compiling" },
       { to: "/emails", label: "Email", icon: Mail, keywords: "delivery bounces", signal: "email" },
       { to: "/audit", label: "Audit log", icon: ScrollText, keywords: "events security" },
       { to: "/system", label: "System", icon: Server, keywords: "health database redis compiler", signal: "health" },
@@ -74,9 +76,11 @@ export interface AdminSignals {
   down: string[];
   /** Emails failed, bounced, or complained about in the last seven days. */
   undelivered: number;
+  /** Compiles running or waiting now, or null when the compiler cannot be asked. */
+  compiling: number | null;
 }
 
-const SignalsContext = createContext<AdminSignals>({ health: "unknown", down: [], undelivered: 0 });
+const SignalsContext = createContext<AdminSignals>({ health: "unknown", down: [], undelivered: 0, compiling: null });
 
 /** How the platform is doing, polled once for the whole panel: the sidebar marks System and Email with it, and the overview leads with what needs attention. */
 export function useAdminSignals(): AdminSignals {
@@ -86,6 +90,7 @@ export function useAdminSignals(): AdminSignals {
 function usePolledSignals(): AdminSignals {
   const system = useAdminData(() => adminAPI.system(), "signals:system", 60_000);
   const emails = useAdminData(() => adminAPI.emails({ days: 7, limit: 1 }), "signals:emails", 300_000);
+  const compiler = useAdminData(() => adminAPI.compilerLive(), "signals:compiler", 10_000);
   const down = system.data
     ? (
         [
@@ -102,6 +107,7 @@ function usePolledSignals(): AdminSignals {
     health: !system.data || system.error ? "unknown" : down.length ? "down" : "ok",
     down,
     undelivered: totals ? (totals.failed ?? 0) + (totals.bounced ?? 0) + (totals.complained ?? 0) : 0,
+    compiling: compiler.data?.up ? compiler.data.active + compiler.data.queued : null,
   };
 }
 
@@ -110,6 +116,13 @@ function NavSignal({ kind, signals }: { kind: NavItem["signal"]; signals: AdminS
   if (kind === "health" && signals.health !== "unknown") {
     const ok = signals.health === "ok";
     return <span role="img" aria-label={ok ? "All services up" : `Down: ${signals.down.join(", ")}`} title={ok ? "All services up" : `Down: ${signals.down.join(", ")}`} className={cn("size-2 shrink-0 rounded-full", ok ? "bg-success" : "bg-danger")} />;
+  }
+  if (kind === "compiling" && signals.compiling) {
+    return (
+      <span aria-label={`${signals.compiling} compiling now`} title="Running or waiting now" className="rounded-full bg-surface px-1.5 type-micro font-medium text-foreground tabular-nums">
+        {signals.compiling}
+      </span>
+    );
   }
   if (kind === "email" && signals.undelivered > 0) {
     return (

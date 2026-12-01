@@ -232,6 +232,82 @@ async function send<T>(method: "POST" | "PUT" | "DELETE", path: string, body?: u
   ) as Promise<T>;
 }
 
+export interface CompilerClientRow {
+  id: number;
+  name: string;
+  keyPrefix: string;
+  rateLimit: number;
+  note: string | null;
+  createdAt: string;
+  rotatedAt: string | null;
+  revokedAt: string | null;
+  lastUsedAt: string | null;
+  compiles24h: number;
+  compilesRange: number;
+  avgMs: number | null;
+}
+
+export interface AdminCompiler {
+  days: number;
+  total: number;
+  today: number;
+  successRate: number | null;
+  accounts: number;
+  timing: { p50Ms: number; p95Ms: number; avgQueueMs: number; maxQueueMs: number };
+  byOutcome: Tally[];
+  byEngine: Tally[];
+  byClient: Tally[];
+  bySource: Tally[];
+  series: { all: DayCount[]; failed: DayCount[] };
+  clients: CompilerClientRow[];
+}
+
+export interface LiveCompile {
+  id: string;
+  client: string;
+  source: string | null;
+  engine: string;
+  userId: number | null;
+  projectUid: string | null;
+  files: number;
+  state: "running" | "queued";
+  queuedAt: string;
+  startedAt: string | null;
+  elapsedMs: number;
+  user: { id: number; name: string; email: string } | null;
+  projectTitle: string | null;
+}
+
+export type AdminCompilerLive =
+  | { up: true; engines: string[]; active: number; queued: number; capacity: number; queueLimit: number; jobs: LiveCompile[]; checkedAt: string }
+  | { up: false; error: string; checkedAt: string };
+
+export interface CompileRecordRow {
+  id: number;
+  jobId: string;
+  client: string;
+  source: string | null;
+  engine: string;
+  userId: number | null;
+  projectUid: string | null;
+  outcome: "success" | "failure" | "timeout" | "error" | "refused" | "rejected";
+  queuedMs: number;
+  durationMs: number;
+  files: number;
+  startedAt: string;
+  finishedAt: string;
+  user: { id: number; name: string; email: string } | null;
+  projectTitle: string | null;
+}
+
+export interface AdminKeys {
+  days: number;
+  ai: { total: number; accounts: number; unused30d: number; byProvider: Tally[]; series: { linked: DayCount[]; replaced: DayCount[]; removed: DayCount[] } };
+  api: { total: number; accounts: number; unused30d: number; series: { created: DayCount[] } };
+  tools: { connected: number; accounts: number; byTool: Tally[]; series: { connected: DayCount[]; revoked: DayCount[] } };
+  recent: { id: number; action: string; provider: string | null; userId: number | null; email: string | null; name: string | null; createdAt: string }[];
+}
+
 export const adminAPI = {
   /** Emails a six-digit sign-in code, to administrators only. The answer is the same for any address; the code is then checked by the site's own verification. */
   async requestCode(email: string): Promise<{ email: string; message: string }> {
@@ -264,6 +340,15 @@ export const adminAPI = {
   storage: (days = 30) => get<AdminStorage>("storage", { days }),
   content: (days = 30) => get<AdminContent>("content", { days }),
   system: () => get<AdminSystem>("system"),
+  compiler: (days = 30) => get<AdminCompiler>("compiler", { days }),
+  compilerLive: () => get<AdminCompilerLive>("compiler/live"),
+  compilerRecords: (params: { client?: string; outcome?: string; engine?: string; userId?: number; search?: string; sort?: string; order?: SortOrder; page?: number; limit?: number }) => get<{ data: CompileRecordRow[]; meta: PageMeta }>("compiler/records", params),
+  /** Root only. The key is in this answer and nowhere else. */
+  createCompilerClient: (body: { name: string; rateLimit?: number; note?: string }) => send<{ client: { id: number; name: string; keyPrefix: string; rateLimit: number }; key: string }>("POST", "compiler/clients", body),
+  updateCompilerClient: (id: number, body: { rateLimit?: number; note?: string | null }) => send<{ id: number; name: string; rateLimit: number; note: string | null }>("PUT", `compiler/clients/${id}`, body),
+  rotateCompilerClient: (id: number) => send<{ client: { id: number; name: string; keyPrefix: string }; key: string }>("POST", `compiler/clients/${id}/rotate`),
+  revokeCompilerClient: (id: number) => send<{ id: number; revokedAt: string }>("DELETE", `compiler/clients/${id}`),
+  keys: (days = 30) => get<AdminKeys>("keys", { days }),
   /** Email sent through Resend and what happened to it (from Resend's webhook). */
   emails: (params: { days?: number; status?: string; kind?: string; search?: string; page?: number; limit?: number }) => get<AdminEmails>("emails", params),
   email: (id: number) => get<AdminEmailDetail>(`emails/${id}`),
