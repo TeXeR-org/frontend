@@ -12,15 +12,35 @@ import { AdminLink } from "./parts";
  * The admin panel's figures and charts. Every chart here plots one series, so there is one chart hue (`chart`), no legend, and the card's title says what is drawn. Text is always ink, never the series color.
  */
 
-/** A headline number: what it counts, the number, and one line of context. With `to`, the whole tile is a link to the page that explains the number. */
-export function StatTile({ label, value, note, to, className }: { label: string; value: ReactNode; note?: ReactNode; /** A page in the panel ("/billing"). */ to?: string; className?: string }) {
+/**
+ * How a count over a period compares with the period before it, as a small signed percentage: "+12%" in the success color, "−8%" in the danger color, "New" when there was nothing before. Every count it is used for (sign-ups, sign-ins, projects, requests) is better higher. `span` names the period for the tooltip ("30 days").
+ */
+export function Trend({ current, previous, span }: { current: number; previous: number; span: string }) {
+  const before = `Previous ${span}: ${count(previous)}`;
+  if (previous === 0 && current === 0) return null;
+  if (previous === 0) return <span title={before} className="rounded-[var(--radius-inset)] bg-success/15 px-1.5 type-micro font-medium text-success">New</span>;
+  const pct = Math.round(((current - previous) / previous) * 100);
+  if (pct === 0) return <span title={before} className="type-small text-muted-foreground tabular-nums">No change</span>;
+  return (
+    <span title={before} aria-label={`${pct > 0 ? "Up" : "Down"} ${Math.abs(pct)}% on the previous ${span}`} className={cn("rounded-[var(--radius-inset)] px-1.5 type-micro font-medium tabular-nums", pct > 0 ? "bg-success/15 text-success" : "bg-danger/15 text-danger")}>
+      {pct > 0 ? "+" : "−"}
+      {Math.abs(pct)}%
+    </span>
+  );
+}
+
+/** A headline number: what it counts, the number, and one line of context. With `to`, the whole tile is a link to the page that explains the number; `trend` sits beside the number. */
+export function StatTile({ label, value, note, to, trend, className }: { label: string; value: ReactNode; note?: ReactNode; /** A page in the panel ("/billing"). */ to?: string; trend?: ReactNode; className?: string }) {
   const body = (
     <>
       <p className="flex items-center justify-between gap-2 type-small text-muted-foreground">
         <span className="line-clamp-2">{label}</span>
         {to && <ArrowRight aria-hidden className="size-4 shrink-0 opacity-0 transition-opacity group-hover/tile:opacity-100 group-focus-visible/tile:opacity-100" />}
       </p>
-      <p className="text-2xl font-semibold tracking-[-0.02em] tabular-nums">{value}</p>
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="text-2xl font-semibold tracking-[-0.02em] tabular-nums">{value}</span>
+        {trend}
+      </p>
       {note && <p className="line-clamp-2 type-small text-muted-foreground">{note}</p>}
     </>
   );
