@@ -1,10 +1,10 @@
 "use client"
 
-import { RouteSkeleton } from "@/components/essential/layout/RouteSkeleton"
+import { SettingsSectionSkeleton } from "@/components/essential/settings/SettingsShell"
 import { useState, useEffect, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import { useAuth } from "@/lib/auth-context"
-import { toast } from "sonner"
+import { toast } from "@/lib/toast";
 import { CreditCard, Check, Clock, Zap, History, InfinityIcon } from "@/components/icons";
 import { usePlansActive } from "@/hooks/usePlansActive"
 import { usageAPI, billingAPI } from "@/lib/api"
@@ -18,15 +18,14 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton"
-import { Container } from "@/components/ui/container"
 import { Button } from "@/components/ui/button"
-import { DataTable, asTime, type Column } from "@/components/ui/data-table"
-import { RelativeTime } from "@/components/ui/time"
+import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { asTime } from "@/lib/utils";
+import { RelativeTime } from "@thry/ui/data-display/RelativeTime"
 import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
 import { siteConfig } from "@/config/site"
 import { PLANS, YEARLY_SAVING, formatPrice } from "@/lib/plans"
-import { PageHeader } from "@/components/essential/layout/PageHeader"
 
 function BillingContent() {
   const { user, isAuthenticated } = useAuth()
@@ -51,10 +50,10 @@ function BillingContent() {
     const canceled = searchParams.get("canceled")
     if (success === "true") {
       toast.success("Subscription activated successfully")
-      window.history.replaceState({}, "", "/billing")
+      window.history.replaceState({}, "", "/settings/billing")
     } else if (canceled === "true") {
       toast.info("Checkout was canceled")
-      window.history.replaceState({}, "", "/billing")
+      window.history.replaceState({}, "", "/settings/billing")
     }
   }, [searchParams])
 
@@ -154,11 +153,7 @@ function BillingContent() {
 
 
   return (
-    <Container>
       <div className="space-y-6">
-        {/* Header */}
-        <PageHeader title="Billing" description="Your plan, usage, and invoices." />
-
         {/* Current Plan & Usage Overview */}
         <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-3">
           <Card>
@@ -432,35 +427,36 @@ function BillingContent() {
             {currentPlan === "free" ? (
               <p className="flex min-h-36 items-center justify-center px-6 text-center type-base text-muted-foreground">Payments appear here once you are on a paid plan.</p>
             ) : (
-              <DataTable
+              <DataTable searchable={false} toolbar={false}
                 label="Payment history"
-                loading={loadingPayments && 3}
-                empty="No payments yet."
+                state={loadingPayments ? "loading" : "ready"}
+                emptyTitle="No payments yet."
                 rows={paymentHistory}
-                rowKey={(payment) => payment.id}
+                rowId={(payment) => String(payment.id)}
                 defaultSort={{ column: "date", direction: "desc" }}
                 columns={[
-                  { id: "invoice", header: "Invoice", sortValue: (payment) => payment.stripePaymentId ?? String(payment.id), cell: (payment) => <span className="font-mono type-small select-all">{payment.stripePaymentId ? String(payment.stripePaymentId) : `#${payment.id}`}</span> },
-                  { id: "date", header: "Date", sortValue: (payment) => asTime(payment.createdAt), cell: (payment) => <RelativeTime value={payment.createdAt} format="date" /> },
-                  { id: "description", header: "Description", sortValue: (payment) => payment.description || "Subscription payment", cell: (payment) => <span className="text-muted-foreground">{payment.description || "Subscription payment"}</span> },
+                  { id: "invoice", header: "Invoice", value: (payment) => payment.stripePaymentId ?? String(payment.id), cell: (payment) => <span className="font-mono type-small select-all">{payment.stripePaymentId ? String(payment.stripePaymentId) : `#${payment.id}`}</span> },
+                  { id: "date", header: "Date", firstDirection: "desc", value: (payment) => asTime(payment.createdAt), cell: (payment) => <RelativeTime value={payment.createdAt} format="date" /> },
+                  { id: "description", header: "Description", value: (payment) => payment.description || "Subscription payment", cell: (payment) => <span className="text-muted-foreground">{payment.description || "Subscription payment"}</span> },
                   {
                     id: "amount",
                     header: "Amount",
                     align: "end",
-                    sortValue: (payment) => payment.amount || 0,
+                    firstDirection: "desc",
+                    value: (payment) => payment.amount || 0,
                     cell: (payment) => new Intl.NumberFormat("en-US", { style: "currency", currency: (payment.currency || "usd").toUpperCase() }).format((payment.amount || 0) / 100),
                   },
                   {
                     id: "status",
                     header: "Status",
-                    sortValue: (payment) => payment.status,
+                    value: (payment) => payment.status,
                     cell: (payment) => (
                       <Badge variant="outline" className="capitalize">
                         {payment.status}
                       </Badge>
                     ),
                   },
-                ] satisfies Column<any>[]}
+                ] satisfies DataTableColumn<any>[]}
               />
             )}
           </CardContent>
@@ -476,15 +472,13 @@ function BillingContent() {
           </CardFooter>
         </Card>
       </div>
-    </Container>
   )
 }
 
-export default function BillingPage() {
+/** Settings, Billing: the plan, what it has used this month, the card on file, and the invoices. It reads Stripe's return (?success, ?canceled) from the address, so it waits for the query. */
+export function BillingSettings() {
   return (
-    <Suspense
-      fallback={<RouteSkeleton pathname="/billing" />}
-    >
+    <Suspense fallback={<SettingsSectionSkeleton />}>
       <BillingContent />
     </Suspense>
   )

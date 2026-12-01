@@ -2,13 +2,13 @@
 
 import { Plus, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/essential/layout/PageHeader";
 import { DashboardSkeleton } from "@/components/essential/dashboard/DashboardParts";
 import { ResourceListSkeleton } from "@/components/essential/resource-list/ResourceListSkeleton";
 import { StatisticsSkeleton } from "@/components/essential/statistics/StatisticsSkeleton";
 import { LoadingScreen } from "@/components/essential/status/LoadingScreen";
+import { SettingsSectionSkeleton, SettingsShell } from "@/components/essential/settings/SettingsShell";
 
 /**
  * The signed-in pages' content while a route loads, chosen by the address, so the placeholder is the page's own shape: the real title and description, the real controls that do not wait for data, and skeletons in the boxes that do. The shell (sidebar and phone header) is never part of it; it stays on screen around this. The full-screen views (the editor and a PDF) have no shell, so they get the quiet loading screen.
@@ -66,16 +66,16 @@ export function RouteSkeleton({ pathname }: { pathname: string | null }) {
     );
   if (path === "/statistics")
     return (
-      <Container>
+      <div className="container">
         <div className="flex flex-col gap-8">
           <PageHeader title="Statistics" description="Your projects, conversions, AI use, and storage." />
           <StatisticsSkeleton />
         </div>
-      </Container>
+      </div>
     );
   if (path === "/templates")
     return (
-      <Container>
+      <div className="container">
         <div className="flex flex-col gap-6">
           <PageHeader title="Templates" description="Start a project from a shared template, or manage your own. To save one, open a project and choose File, then Save as template." />
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -84,19 +84,22 @@ export function RouteSkeleton({ pathname }: { pathname: string | null }) {
           </div>
           <CardsSkeleton count={3} columns />
         </div>
-      </Container>
+      </div>
     );
-  if (path === "/billing") return <SettingsSkeleton title="Billing" description="Your plan, usage, and invoices." />;
-  if (path === "/settings") return <SettingsSkeleton title="Settings" description="Security, sessions, API keys, and editor preferences." />;
-  if (path === "/ai") return <SettingsSkeleton title="AI" description="Your API keys, the model Axya uses, and what it has used." />;
-  if (path === "/profile") return <SettingsSkeleton title="Profile" description="How collaborators see you." />;
+  // Settings: the frame (title, rail, and the section's heading) is drawn for real; only the section waits.
+  if (path === "/settings" || path.startsWith("/settings/"))
+    return (
+      <SettingsShell pathname={path}>
+        <SettingsSectionSkeleton />
+      </SettingsShell>
+    );
   return <SettingsSkeleton />;
 }
 
-/** A settings-like page: its header, then cards. Used for the account pages, which render at once after their code arrives, and for any address not listed above. */
+/** A page not listed above: its header, then cards. */
 function SettingsSkeleton({ title, description }: { title?: string; description?: string }) {
   return (
-    <Container>
+    <div className="container">
       <div role="status" aria-label="Loading" className="flex flex-col gap-6">
         {title ? (
           <PageHeader title={title} description={description} />
@@ -108,7 +111,7 @@ function SettingsSkeleton({ title, description }: { title?: string; description?
         )}
         <CardsSkeleton count={3} />
       </div>
-    </Container>
+    </div>
   );
 }
 

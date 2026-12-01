@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Container } from "@/components/ui/container";
-import { PageHeader, SectionHeading } from "@/components/essential/layout/PageHeader";
+import { SectionHeading } from "@/components/essential/layout/PageHeader";
 import { Segmented } from "@/components/ui/segmented";
-import { DataTable, type Column } from "@/components/ui/data-table";
-import { RelativeTime } from "@/components/ui/time";
+import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AiProviderSettings } from "@/components/editor/settings/AiProviderSettings";
 import { aiAPI, type AiUsageSummary } from "@/lib/api";
@@ -17,14 +16,14 @@ const count = (n: number) => n.toLocaleString("en-US");
 const PROVIDER_NAMES: Record<string, string> = { anthropic: "Anthropic", openai: "OpenAI", gemini: "Google Gemini", openrouter: "OpenRouter", mistral: "Mistral", groq: "Groq", xai: "xAI", deepseek: "DeepSeek", compatible: "OpenAI-compatible", local: "Local test model", speech: "TeXeR speech" };
 const SOURCES: Record<string, string> = { own: "Your key", platform: "TeXeR", local: "No model" };
 
-const COLUMNS: Column<Row>[] = [
-  { id: "model", header: "Model", sortValue: (r) => r.model ?? "", cell: (r) => <span className="text-foreground">{r.kind === "dictation" ? `Dictation${r.model ? `, ${modelName(r.model)}` : ""}` : r.model ? modelName(r.model) : "Unknown"}</span> },
-  { id: "provider", header: "Provider", sortValue: (r) => r.provider ?? "", cell: (r) => <span className="text-muted-foreground">{PROVIDER_NAMES[r.provider ?? ""] ?? r.provider ?? "Unknown"}</span> },
-  { id: "source", header: "Paid by", sortValue: (r) => r.keySource ?? "", cell: (r) => <span className="text-muted-foreground">{SOURCES[r.keySource ?? ""] ?? "Earlier"}</span> },
-  { id: "calls", header: "Calls", align: "end", sortValue: (r) => r.calls, cell: (r) => count(r.calls) },
-  { id: "in", header: "Tokens in", align: "end", sortValue: (r) => r.inputTokens, cell: (r) => count(r.inputTokens) },
-  { id: "out", header: "Tokens out", align: "end", sortValue: (r) => r.outputTokens, cell: (r) => count(r.outputTokens) },
-  { id: "last", header: "Last used", align: "end", sortValue: (r) => (r.lastUsedAt ? new Date(r.lastUsedAt) : null), cell: (r) => <RelativeTime value={r.lastUsedAt} fallback="Never" /> },
+const COLUMNS: DataTableColumn<Row>[] = [
+  { id: "model", header: "Model", value: (r) => r.model ?? "", cell: (r) => <span className="text-foreground">{r.kind === "dictation" ? `Dictation${r.model ? `, ${modelName(r.model)}` : ""}` : r.model ? modelName(r.model) : "Unknown"}</span> },
+  { id: "provider", header: "Provider", value: (r) => r.provider ?? "", cell: (r) => <span className="text-muted-foreground">{PROVIDER_NAMES[r.provider ?? ""] ?? r.provider ?? "Unknown"}</span> },
+  { id: "source", header: "Paid by", value: (r) => r.keySource ?? "", cell: (r) => <span className="text-muted-foreground">{SOURCES[r.keySource ?? ""] ?? "Earlier"}</span> },
+  { id: "calls", header: "Calls", align: "end", firstDirection: "desc", value: (r) => r.calls, cell: (r) => count(r.calls) },
+  { id: "in", header: "Tokens in", align: "end", firstDirection: "desc", value: (r) => r.inputTokens, cell: (r) => count(r.inputTokens) },
+  { id: "out", header: "Tokens out", align: "end", firstDirection: "desc", value: (r) => r.outputTokens, cell: (r) => count(r.outputTokens) },
+  { id: "last", header: "Last used", align: "end", firstDirection: "desc", value: (r) => (r.lastUsedAt ? new Date(r.lastUsedAt) : null), cell: (r) => <RelativeTime value={r.lastUsedAt} fallback="Never" /> },
 ];
 
 const RANGES = [
@@ -60,21 +59,19 @@ function Usage() {
           <p className="type-base text-muted-foreground">
             {count(data.totals.calls)} {data.totals.calls === 1 ? "request" : "requests"}, {count(data.totals.inputTokens)} tokens in and {count(data.totals.outputTokens)} out in the last {data.days} days.
           </p>
-          <DataTable label="Usage by model" columns={COLUMNS} rows={data.byModel} rowKey={(r) => `${r.kind}/${r.provider}/${r.model}/${r.keySource}`} defaultSort={{ column: "in", direction: "desc" }} empty="Axya has not been used in this range." />
+          <DataTable searchable={false} toolbar={false} label="Usage by model" columns={COLUMNS} rows={data.byModel} rowId={(r) => String(`${r.kind}/${r.provider}/${r.model}/${r.keySource}`)} defaultSort={{ column: "in", direction: "desc" }} emptyTitle="Axya has not been used in this range." />
         </>
       )}
     </section>
   );
 }
 
-export default function AiSettingsPage() {
+/** Settings, AI: the keys and model Axya uses, then what it has used. */
+export function AiSettings() {
   return (
-    <Container>
-      <div className="flex flex-col gap-8">
-        <PageHeader title="AI" description="Your API keys, the model Axya uses, and what it has used." />
-        <AiProviderSettings />
-        <Usage />
-      </div>
-    </Container>
+    <div className="flex flex-col gap-8">
+      <AiProviderSettings />
+      <Usage />
+    </div>
   );
 }

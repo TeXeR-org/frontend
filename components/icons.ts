@@ -137,6 +137,7 @@ export const Keyboard = draw("Keyboard", H.KeyboardIcon as unknown as Drawing);
 export const LayoutDashboard = draw("LayoutDashboard", H.LayoutDashboardIcon as unknown as Drawing);
 export const LayoutGrid = draw("LayoutGrid", H.LayoutGridIcon as unknown as Drawing);
 export const LayoutTemplate = draw("LayoutTemplate", H.LayoutTemplateIcon as unknown as Drawing);
+export const LifeBuoy = draw("LifeBuoy", H.LifebuoyIcon as unknown as Drawing);
 export const Lightbulb = draw("Lightbulb", H.LightbulbIcon as unknown as Drawing);
 export const Link = draw("Link", H.LinkIcon as unknown as Drawing);
 export const Link2 = draw("Link2", H.Link04Icon as unknown as Drawing);
