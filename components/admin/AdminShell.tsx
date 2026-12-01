@@ -1,11 +1,11 @@
 "use client";
 
-import { Suspense, createContext, useContext, useEffect, useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
+import { Suspense, createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import { BrandMarks } from "@/components/BrandMarks";
-import { ChevronUp, CreditCard, ExternalLink, FileStack, Globe, HardDrive, LayoutDashboard, LogOut, Mail, Monitor, Moon, ScrollText, Server, Sparkles, Sun, Users } from "@/components/icons";
+import { ChevronUp, CreditCard, ExternalLink, FileStack, Globe, HardDrive, LayoutDashboard, LogOut, Mail, Monitor, Moon, ScrollText, Search, Server, Sparkles, Sun, Users } from "@/components/icons";
 import { Avatar } from "@/components/people/Avatar";
 import {
   DropdownMenu,
@@ -30,22 +30,96 @@ import { API_URL, ApiError, apiFetch } from "@/lib/api";
 import { adminAPI, type AdminMe } from "@/lib/api/admin";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
-import { AdminLink, useAdminBase, useSiteHome } from "./parts";
+import { AdminLink, useAdminBase, useAdminData, useSiteHome } from "./parts";
+import { AdminJump, JumpButton, type JumpPage } from "./AdminJump";
 import { LoadingScreen } from "@/components/essential/status/LoadingScreen";
 import { StatusPage } from "@/components/essential/status/StatusPage";
 
-const NAV: { to: string; label: string; icon: ComponentType<{ className?: string }> }[] = [
-  { to: "", label: "Overview", icon: LayoutDashboard },
-  { to: "/users", label: "Users", icon: Users },
-  { to: "/sessions", label: "Sessions", icon: Globe },
-  { to: "/billing", label: "Billing", icon: CreditCard },
-  { to: "/content", label: "Content", icon: FileStack },
-  { to: "/storage", label: "Storage", icon: HardDrive },
-  { to: "/ai", label: "AI usage", icon: Sparkles },
-  { to: "/emails", label: "Email", icon: Mail },
-  { to: "/audit", label: "Audit log", icon: ScrollText },
-  { to: "/system", label: "System", icon: Server },
+type NavItem = JumpPage & { signal?: "health" | "email" };
+
+/** The panel's pages, grouped by what an operator comes to do: look at people, at money, at what the product holds, or at how it is running. */
+const NAV: { label: string | null; items: NavItem[] }[] = [
+  { label: null, items: [{ to: "", label: "Overview", icon: LayoutDashboard, keywords: "home dashboard" }] },
+  {
+    label: "People",
+    items: [
+      { to: "/users", label: "Users", icon: Users, keywords: "accounts people" },
+      { to: "/sessions", label: "Sessions", icon: Globe, keywords: "sign-ins devices countries" },
+    ],
+  },
+  { label: "Revenue", items: [{ to: "/billing", label: "Billing", icon: CreditCard, keywords: "payments subscriptions money stripe" }] },
+  {
+    label: "Product",
+    items: [
+      { to: "/content", label: "Content", icon: FileStack, keywords: "projects files snips templates" },
+      { to: "/storage", label: "Storage", icon: HardDrive, keywords: "uploads bytes" },
+      { to: "/ai", label: "AI usage", icon: Sparkles, keywords: "assistant tokens requests" },
+    ],
+  },
+  {
+    label: "Operations",
+    items: [
+      { to: "/emails", label: "Email", icon: Mail, keywords: "delivery bounces", signal: "email" },
+      { to: "/audit", label: "Audit log", icon: ScrollText, keywords: "events security" },
+      { to: "/system", label: "System", icon: Server, keywords: "health database redis compiler", signal: "health" },
+    ],
+  },
 ];
+const PAGES: JumpPage[] = NAV.flatMap((group) => group.items);
+
+export interface AdminSignals {
+  /** "ok", "down" (a service is failing), or "unknown" (not heard yet, or the check itself failed). */
+  health: "ok" | "down" | "unknown";
+  /** The services that are down. */
+  down: string[];
+  /** Emails failed, bounced, or complained about in the last seven days. */
+  undelivered: number;
+}
+
+const SignalsContext = createContext<AdminSignals>({ health: "unknown", down: [], undelivered: 0 });
+
+/** How the platform is doing, polled once for the whole panel: the sidebar marks System and Email with it, and the overview leads with what needs attention. */
+export function useAdminSignals(): AdminSignals {
+  return useContext(SignalsContext);
+}
+
+function usePolledSignals(): AdminSignals {
+  const system = useAdminData(() => adminAPI.system(), "signals:system", 60_000);
+  const emails = useAdminData(() => adminAPI.emails({ days: 7, limit: 1 }), "signals:emails", 300_000);
+  const down = system.data
+    ? (
+        [
+          ["Database", system.data.database.ok],
+          ["Redis", system.data.redis.ok],
+          ["Compiler", system.data.compiler.ok],
+        ] as const
+      )
+        .filter(([, ok]) => !ok)
+        .map(([name]) => name)
+    : [];
+  const totals = emails.data?.totals;
+  return {
+    health: !system.data || system.error ? "unknown" : down.length ? "down" : "ok",
+    down,
+    undelivered: totals ? (totals.failed ?? 0) + (totals.bounced ?? 0) + (totals.complained ?? 0) : 0,
+  };
+}
+
+/** What a nav row shows after its name: a health dot on System, a count of undelivered mail on Email. */
+function NavSignal({ kind, signals }: { kind: NavItem["signal"]; signals: AdminSignals }) {
+  if (kind === "health" && signals.health !== "unknown") {
+    const ok = signals.health === "ok";
+    return <span role="img" aria-label={ok ? "All services up" : `Down: ${signals.down.join(", ")}`} title={ok ? "All services up" : `Down: ${signals.down.join(", ")}`} className={cn("size-2 shrink-0 rounded-full", ok ? "bg-success" : "bg-danger")} />;
+  }
+  if (kind === "email" && signals.undelivered > 0) {
+    return (
+      <span aria-label={`${signals.undelivered} undelivered in the last 7 days`} title="Failed, bounced, or complained about in the last 7 days" className="rounded-full bg-danger/15 px-1.5 type-micro font-medium text-danger tabular-nums">
+        {signals.undelivered}
+      </span>
+    );
+  }
+  return null;
+}
 
 /** The frame around the sign-in card and the "not an administrator" card. */
 function Stage({ children }: { children: ReactNode }) {
@@ -271,6 +345,32 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <AdminMeContext.Provider value={gate.admin}>
+      <Panel admin={gate.admin} isActive={isActive}>
+        {children}
+      </Panel>
+    </AdminMeContext.Provider>
+  );
+}
+
+/** The signed-in panel: the sidebar (Jump to, the grouped pages, the account) and the page. */
+function Panel({ admin, isActive, children }: { admin: AdminMe; isActive: (to: string) => boolean; children: ReactNode }) {
+  const signals = usePolledSignals();
+  const [jumping, setJumping] = useState(false);
+
+  // ⌘K or Ctrl+K anywhere in the panel.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey) {
+        event.preventDefault();
+        setJumping((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <SignalsContext.Provider value={signals}>
     <div className="flex min-h-dvh flex-col bg-background text-foreground @min-[56rem]:flex-row">
       <aside className="flex shrink-0 flex-col border-line @max-[56rem]:border-b @min-[56rem]:sticky @min-[56rem]:top-0 @min-[56rem]:h-dvh @min-[56rem]:w-60 @min-[56rem]:border-e">
         <div className="flex h-14 shrink-0 items-center justify-between gap-3 px-4">
@@ -278,28 +378,40 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <BrandMarks.logo className="h-[18px] w-auto fill-foreground" />
             <span className="type-small font-medium text-muted-foreground">Admin</span>
           </AdminLink>
-          <span className="@min-[56rem]:hidden">
-            <AccountMenu admin={gate.admin} compact />
+          <span className="flex items-center gap-1 @min-[56rem]:hidden">
+            <button type="button" onClick={() => setJumping(true)} aria-label="Jump to" className="grid size-[var(--control-height)] place-items-center rounded-full text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground">
+              <Search className="size-4" />
+            </button>
+            <AccountMenu admin={admin} compact />
           </span>
         </div>
-        <nav aria-label="Admin" className="flex gap-1 overflow-x-auto px-2 pb-2 [scrollbar-width:none] @min-[56rem]:flex-1 @min-[56rem]:flex-col @min-[56rem]:overflow-visible @min-[56rem]:pt-1">
-          {NAV.map(({ to, label, icon: Icon }) => (
-            <AdminLink
-              key={to}
-              to={to}
-              aria-current={isActive(to) ? "page" : undefined}
-              className={cn(
-                "flex h-10 shrink-0 items-center gap-2.5 rounded-[var(--radius-item)] px-3 type-base whitespace-nowrap text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground",
-                isActive(to) && "bg-surface font-medium text-foreground",
-              )}
-            >
-              <Icon className="size-4 shrink-0" />
-              {label}
-            </AdminLink>
+        <div className="hidden px-2 pb-2 @min-[56rem]:block">
+          <JumpButton onClick={() => setJumping(true)} />
+        </div>
+        <nav aria-label="Admin" className="flex gap-1 overflow-x-auto px-2 pb-2 [scrollbar-width:none] @min-[56rem]:flex-1 @min-[56rem]:flex-col @min-[56rem]:gap-4 @min-[56rem]:overflow-y-auto @min-[56rem]:pt-1">
+          {NAV.map((group) => (
+            <div key={group.label ?? "top"} role="group" aria-label={group.label ?? undefined} className="contents @min-[56rem]:flex @min-[56rem]:flex-col @min-[56rem]:gap-0.5">
+              {group.label && <p className="hidden px-3 pb-1 type-micro font-medium text-muted-foreground @min-[56rem]:block">{group.label}</p>}
+              {group.items.map(({ to, label, icon: Icon, signal }) => (
+                <AdminLink
+                  key={to}
+                  to={to}
+                  aria-current={isActive(to) ? "page" : undefined}
+                  className={cn(
+                    "flex h-9 shrink-0 items-center gap-2.5 rounded-[var(--radius-item)] px-3 type-base whitespace-nowrap text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground",
+                    isActive(to) && "bg-surface font-medium text-foreground",
+                  )}
+                >
+                  <Icon className="size-4 shrink-0" />
+                  <span className="flex-1">{label}</span>
+                  <NavSignal kind={signal} signals={signals} />
+                </AdminLink>
+              ))}
+            </div>
           ))}
         </nav>
         <div className="hidden shrink-0 border-t border-line p-2 @min-[56rem]:block">
-          <AccountMenu admin={gate.admin} />
+          <AccountMenu admin={admin} />
         </div>
       </aside>
       <main className="min-w-0 flex-1">
@@ -309,6 +421,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </div>
       </main>
     </div>
-    </AdminMeContext.Provider>
+      <AdminJump pages={PAGES} open={jumping} onOpenChange={setJumping} />
+    </SignalsContext.Provider>
   );
 }
