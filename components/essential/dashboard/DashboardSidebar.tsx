@@ -41,13 +41,13 @@ export function AppSidebar({ collapsed = false, onCollapse, onSearch, drawer }: 
           drawer ? "w-full" : cn("border-e border-line", collapsed ? "w-[60px]" : "w-[264px]")
         )}
       >
-        {/* Logo: the wordmark when open, a small one centered in the rail when closed. Both stay mounted and cross-fade. In the rail, pointing at the small logo (or tabbing to it) shows Expand in its place. */}
+        {/* Logo: the wordmark when open, a small one centered in the rail when closed. Both stay mounted and cross-fade. In the rail, pointing at the small logo (or tabbing to it) shows Expand in its place; a click leaves the logo showing (only keyboard focus hides it), so the header is never empty while the button keeps the focus. */}
         <div className="group/brand relative h-14 shrink-0 border-b border-line">
           <Link href="/dashboard" aria-label="TeXeR dashboard" onClick={close} className="absolute inset-y-0 start-0 flex items-center">
             <span className={cn("flex h-full items-center ps-5 transition-opacity duration-[var(--motion-pane-duration)]", collapsed && "pointer-events-none opacity-0")}>
               <BrandMarks.logo className="h-5 w-auto fill-foreground" />
             </span>
-            <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 start-0 flex w-[60px] items-center justify-center transition-opacity duration-[var(--motion-pane-duration)]", !collapsed && "opacity-0", collapsed && onCollapse && !drawer && "group-focus-within/brand:opacity-0 group-hover/brand:opacity-0")}>
+            <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 start-0 flex w-[60px] items-center justify-center transition-opacity duration-[var(--motion-pane-duration)]", !collapsed && "opacity-0", collapsed && onCollapse && !drawer && "group-has-[:focus-visible]/brand:opacity-0 group-hover/brand:opacity-0")}>
               <BrandMarks.logo className="h-3 w-auto fill-foreground" />
             </span>
           </Link>
