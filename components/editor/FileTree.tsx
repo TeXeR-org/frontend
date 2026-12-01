@@ -19,10 +19,10 @@ const nameOf = (path: string) => path.split("/").pop() || path;
 const folderOf = (path: string) => (path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "");
 
 /**
- * The project's files. A click opens a file (or opens and closes a folder) and selects it; Ctrl or Cmd-click adds a row to the selection and Shift-click selects a run of them; the arrow keys move through the rows, Enter opens, F2 renames, Delete deletes what is selected (after a confirmation), and Escape clears the selection. Rows are dragged into folders, and files dropped from the computer are uploaded. The row menu adds New file, New folder, Rename, Set as main document, Select, and Delete.
+ * The project's files. A click opens a file in the editor's preview tab (or opens and closes a folder) and selects it; a double click or Enter keeps the file open in its own tab; Ctrl or Cmd-click adds a row to the selection and Shift-click selects a run of them; the arrow keys move through the rows, Enter opens, F2 renames, Delete deletes what is selected (after a confirmation), and Escape clears the selection. Rows are dragged into folders, and files dropped from the computer are uploaded. The row menu adds New file, New folder, Rename, Set as main document, Select, and Delete.
  */
 /** Memoised: it is drawn by the editor screen, which re-renders on every keystroke, and only needs drawing again when its own props change. */
-export const FileTree = memo(function FileTree({ files, activeFileId, mainPath, onFileSelect, onFileCreate, onFolderCreate, onFileRename, onFileDelete, onFileMove, onSetMain, onShowHistory, onImageUpload, remoteUsers, initialExpandedFolderIds = [], onExpandedFoldersChange }: FileTreeProps) {
+export const FileTree = memo(function FileTree({ files, activeFileId, mainPath, onFileSelect, onFileOpen, onFileCreate, onFolderCreate, onFileRename, onFileDelete, onFileMove, onSetMain, onShowHistory, onImageUpload, remoteUsers, initialExpandedFolderIds = [], onExpandedFoldersChange }: FileTreeProps) {
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set(initialExpandedFolderIds));
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
   const [cursorId, setCursorId] = useState<string | null>(null);
@@ -85,6 +85,13 @@ export const FileTree = memo(function FileTree({ files, activeFileId, mainPath, 
       else onFileSelect(file.id);
     },
     [onFileSelect, toggleFolder],
+  );
+  const keep = useCallback(
+    (file: ProjectFileItem) => {
+      if (file.type === "folder") return;
+      (onFileOpen ?? onFileSelect)(file.id);
+    },
+    [onFileOpen, onFileSelect],
   );
 
   const click: TreeState["click"] = useCallback(
@@ -194,6 +201,7 @@ export const FileTree = memo(function FileTree({ files, activeFileId, mainPath, 
     canSetMain: !!onSetMain,
     click,
     open,
+    keep,
     toggleSelected: (id) => {
       anchor.current = id;
       setCursorId(id);
@@ -248,7 +256,10 @@ export const FileTree = memo(function FileTree({ files, activeFileId, mainPath, 
     else if (e.key === "End") go(visible[visible.length - 1], e.shiftKey);
     else if (e.key === "ArrowRight" && file?.type === "folder" && !expanded.has(file.id)) toggleFolder(file.id);
     else if (e.key === "ArrowLeft" && file?.type === "folder" && expanded.has(file.id)) toggleFolder(file.id);
-    else if (e.key === "Enter" && file) open(file);
+    else if (e.key === "Enter" && file) {
+      if (file.type === "folder") open(file);
+      else keep(file);
+    }
     else if (e.key === "F2" && file) state.startRename(file.id);
     else if ((e.key === "Delete" || e.key === "Backspace") && (live.size || file)) requestDelete(live.size ? [...live] : [file!.id]);
     else if (e.key === "Escape" && live.size) setSelected(new Set());
