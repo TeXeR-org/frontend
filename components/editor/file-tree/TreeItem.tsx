@@ -72,7 +72,7 @@ export function TreeItem({ node, depth, parentFolderId, tree }: { node: TreeNode
             )}
             style={{ paddingInlineStart: INSET + depth * INDENT }}
             onClick={(e) => !isRenaming && tree.click(file, e)}
-            onDoubleClick={() => !isRenaming && !isFolder && tree.open(file)}
+            onDoubleClick={() => !isRenaming && !isFolder && tree.keep(file)}
             draggable={!isRenaming}
             onDragEnd={() => tree.setDropTarget(null)}
             onDragStart={(e) => {

@@ -19,7 +19,10 @@ export interface FileTreeProps {
   activeFileId: string | null;
   /** The path the compiler starts from. Without it the file's own flag decides. */
   mainPath?: string;
+  /** A single click: the file opens in the editor's preview tab. */
   onFileSelect: (fileId: string) => void;
+  /** A double click or Enter: the file opens and stays open (not a preview). Falls back to onFileSelect. */
+  onFileOpen?: (fileId: string) => void;
   onFileCreate: (name: string) => void;
   onFolderCreate?: (name: string) => void;
   onFileRename: (fileId: string, newName: string) => void;
@@ -49,6 +52,8 @@ export interface TreeState {
   canSetMain: boolean;
   click: (file: ProjectFileItem, event: { ctrlKey: boolean; metaKey: boolean; shiftKey: boolean }) => void;
   open: (file: ProjectFileItem) => void;
+  /** Open a file and keep its tab (a double click); a folder opens or closes. */
+  keep: (file: ProjectFileItem) => void;
   toggleSelected: (id: string) => void;
   clearSelection: () => void;
   startRename: (id: string) => void;

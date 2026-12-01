@@ -748,6 +748,26 @@ html[data-theme-transition]::view-transition-new(root) {
 .dockview-theme-texer .dv-tabs-container.dv-horizontal .dv-tab.dv-active-tab::before {
   display: none;
 }
+/* The editor's tab is the open files' tabs (components/editor/FileTabs.tsx): it has no look of its own, since each file's tab carries the marks, and its width is set to fit them (components/editor/workspace/tabs.ts). */
+.dockview-theme-texer .dv-tabs-container > .dv-tab:has(> .dock-tab[data-tab-panel="editor"]) {
+  box-shadow: none;
+  background-color: transparent !important;
+  overflow: hidden;
+}
+.dockview-theme-texer .dock-tab[data-tab-panel="editor"] {
+  width: 100%;
+  min-width: 0;
+}
+/* Where more file tabs lie past an edge of the strip, that edge fades out. */
+.file-tabs-strip[data-fade-left] {
+  mask-image: linear-gradient(to right, transparent, black 28px);
+}
+.file-tabs-strip[data-fade-right] {
+  mask-image: linear-gradient(to left, transparent, black 28px);
+}
+.file-tabs-strip[data-fade-left][data-fade-right] {
+  mask-image: linear-gradient(to right, transparent, black 28px, black calc(100% - 28px), transparent);
+}
 /* Every tab, in every group, is its name with the same padding and height whether it is in front or not, so nothing shifts when the front tab changes. A tab has no close button: closing is in its right-click menu. */
 .dockview-theme-texer .dv-tab {
   flex: none;

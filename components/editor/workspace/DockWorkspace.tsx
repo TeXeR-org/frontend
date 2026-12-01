@@ -56,12 +56,14 @@ interface DockWorkspaceProps {
   badges?: Partial<Record<PanelId, ReactNode>>;
   /** Panels whose content stays mounted while they are closed, because it is shown somewhere else (see PanelSlot). */
   mounted?: readonly PanelId[];
+  /** A tab drawn by its panel instead of its name: the editor's tab is the open files' tabs (FileTabs), with their own menu. */
+  tabContent?: Partial<Record<PanelId, ReactNode>>;
 }
 
 /**
  * The editor screen's dock. The dock library arranges plain elements; React draws into them through portals: each open panel's content into that panel's persistent host element, and each tab's label into the tab the dock made for it. Because the hosts outlive every rearrangement, a panel's React tree mounts once and stays mounted while it is open; the editor's stays mounted always.
  */
-export function DockWorkspace({ workspace, panels, titles, badges, mounted }: DockWorkspaceProps) {
+export function DockWorkspace({ workspace, panels, titles, badges, mounted, tabContent }: DockWorkspaceProps) {
   const { controller } = workspace;
   const container = useRef<HTMLDivElement>(null);
 
@@ -87,7 +89,7 @@ export function DockWorkspace({ workspace, panels, titles, badges, mounted }: Do
         )}
       {workspace.tabs.map((tab) =>
         createPortal(
-          <DockTab
+          tabContent?.[tab.panel] ?? <DockTab
             id={tab.panel}
             title={titles?.[tab.panel] ?? PANELS[tab.panel].title}
             badge={badges?.[tab.panel]}

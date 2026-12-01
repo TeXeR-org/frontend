@@ -4,7 +4,7 @@ import { EditorTour, useEditorTour } from "@/components/editor/EditorTour";
 import { formatCount } from "@/lib/utils";
 import { saveProjectThumbnail } from "@/lib/project-thumbnail";
 import { downloadCompiledPdf, pdfFileName } from "@/lib/editor/download-pdf";
-import { useState, useCallback, useRef, useEffect, useMemo, type ReactNode } from "react";
+import { useState, useCallback, useRef, useEffect, useLayoutEffect, useMemo, type ReactNode } from "react";
 import {
   LatexEditor,
   type LatexEditorHandle,
@@ -75,6 +75,8 @@ import { useCompositor } from "@/hooks/useCompositor";
 import { toast } from "sonner";
 import { planPreamble, splitTikzSource } from "@/lib/tikz/insert";
 import { loadFileTreeState, saveFileTreeState } from "@/lib/file-tree-state";
+import { closeTabs, keepExisting, moveTab, openTab, pinTab, renameTab, type FileTabsState } from "@/lib/editor/file-tabs";
+import { FileTabs, type FileTab } from "@/components/editor/FileTabs";
 
 // Custom Hooks
 import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
@@ -148,6 +150,20 @@ export function EditorView({
       return stored.activeFileId;
     return files.find((f) => f.isMain)?.id || files[0]?.id || "main";
   });
+  // The open files, as tabs (lib/editor/file-tabs.ts): restored with the rest of the tree's state, and always holding the file in the editor.
+  const [fileTabs, setFileTabs] = useState<FileTabsState>(() => {
+    const stored = loadFileTreeState(projectId);
+    const exists = (id: string) => files.some((f) => f.id === id && f.type !== "folder");
+    const open = (stored?.openTabs ?? []).filter(exists);
+    if (activeFileId && exists(activeFileId) && !open.includes(activeFileId)) open.push(activeFileId);
+    const preview = stored?.previewTabId && open.includes(stored.previewTabId) ? stored.previewTabId : null;
+    return { open, preview };
+  });
+  // The latest tabs, for handlers that run between renders.
+  const fileTabsRef = useRef(fileTabs);
+  useLayoutEffect(() => {
+    fileTabsRef.current = fileTabs;
+  }, [fileTabs]);
   const [fileContents, setFileContents] = useState<Record<string, string>>(
     initialFileContents || {
       [activeFileId]: initialContent || DEFAULT_DOCUMENT,
@@ -426,8 +442,10 @@ export function EditorView({
     saveFileTreeState(projectId, {
       activeFileId,
       expandedFolderIds: loadFileTreeState(projectId)?.expandedFolderIds ?? [],
+      openTabs: fileTabs.open,
+      previewTabId: fileTabs.preview,
     });
-  }, [projectId, activeFileId]);
+  }, [projectId, activeFileId, fileTabs]);
 
   // Latest set of expanded folder ids, seeded from storage. Held in a ref so it
   // survives FileTree remounts (e.g. toggling the file-tree panel) and avoids
@@ -445,6 +463,8 @@ export function EditorView({
       saveFileTreeState(projectId, {
         activeFileId: activeFileIdRef.current,
         expandedFolderIds: ids,
+        openTabs: fileTabsRef.current.open,
+        previewTabId: fileTabsRef.current.preview,
       });
     },
     [projectId],
@@ -476,10 +496,21 @@ export function EditorView({
   }, [replaceFileText]);
 
   // ─── Handlers ───
-  const setActiveFileId = useCallback(
-    (id: string) => setActiveFileIdState(id),
-    [],
-  );
+  /** Open a file in the editor, in its tab: the preview tab unless `pin` (a double click, Enter, a new file). */
+  const openFile = useCallback((id: string, pin = false) => {
+    if (!id) return;
+    setFileTabs((prev) => openTab(prev, id, { pin, after: activeFileIdRef.current }));
+    setActiveFileIdState(id);
+  }, []);
+  /** Every other way a file is opened (a click in the tree, the outline, a reference, a comment, history) opens it as a preview. */
+  const setActiveFileId = useCallback((id: string) => openFile(id), [openFile]);
+  const pinFile = useCallback((id: string) => openFile(id, true), [openFile]);
+  /** Close tabs; when the one in front goes, its neighbour comes to the front (or nothing is open). */
+  const closeFiles = useCallback((ids: string[]) => {
+    const result = closeTabs(fileTabsRef.current, ids, activeFileIdRef.current || null);
+    setFileTabs(result.state);
+    if ((result.active ?? "") !== activeFileIdRef.current) setActiveFileIdState(result.active ?? "");
+  }, []);
 
   const handleSave = useCallback(
     async (content?: string, fileIdOverride?: string) => {
@@ -667,6 +698,8 @@ export function EditorView({
   const handleContentChange = useCallback(
     (newContent: string) => {
       setFileContents((prev) => ({ ...prev, [activeFileId]: newContent }));
+      // Editing a preview keeps it open.
+      if (fileTabsRef.current.preview === activeFileId) setFileTabs((prev) => pinTab(prev, activeFileId));
 
       // Real-time collaboration sync is handled entirely by Yjs (yCollab) via
       // the shared Y.Doc. This callback only mirrors content into React state
@@ -879,7 +912,7 @@ export function EditorView({
 
     setFiles((prev) => [...prev, optimisticFile]);
     setFileContents((prev) => ({ ...prev, [tempId]: "" }));
-    setActiveFileId(tempId);
+    openFile(tempId, true);
 
     try {
       const f = await projectsAPI.createFile(projectId, {
@@ -899,7 +932,8 @@ export function EditorView({
         delete updated[tempId];
         return updated;
       });
-      setActiveFileId(realId);
+      setFileTabs((prev) => renameTab(prev, tempId, realId));
+      setActiveFileIdState((current) => (current === tempId ? realId : current));
     } catch (e) {
       // Rollback
       setFiles((prev) => prev.filter((file) => file.id !== tempId));
@@ -908,7 +942,7 @@ export function EditorView({
         delete updated[tempId];
         return updated;
       });
-      setActiveFileId(files[0]?.id || "");
+      closeFiles([tempId]);
       toast.error("Failed to create file");
     }
   };
@@ -1105,10 +1139,7 @@ export function EditorView({
 
     // Optimistic: remove immediately
     setFiles((prev) => prev.filter((f) => f.id !== id));
-    if (activeFileId === id) {
-      const remaining = files.filter((f) => f.id !== id && f.type !== "folder");
-      setActiveFileId(remaining[0]?.id || "main");
-    }
+    closeFiles([id]);
 
     try {
       const fileIdNum = parseInt(id, 10);
@@ -1252,6 +1283,54 @@ export function EditorView({
 
   // ─── Render Helpers ───
   const activeFileItem = files.find((f) => f.id === activeFileId) ?? null;
+
+  // Tabs follow the file list: a file deleted here, by someone else, or by a pull loses its tab, and if it was in front its neighbour comes forward.
+  useEffect(() => {
+    const exists = (id: string) => files.some((f) => f.id === id && f.type !== "folder");
+    const before = fileTabsRef.current;
+    const after = keepExisting(before, exists);
+    if (after === before) return;
+    const active = activeFileIdRef.current;
+    if (active && !exists(active)) {
+      const result = closeTabs(before, before.open.filter((id) => !exists(id)), active);
+      setFileTabs(result.state);
+      setActiveFileIdState(result.active ?? "");
+    } else setFileTabs(after);
+  }, [files]);
+
+  // The editor's dock tab: one tab per open file (FileTabs).
+  const tabList = useMemo<FileTab[]>(() => {
+    const byId = new Map(files.map((f) => [f.id, f]));
+    return fileTabs.open.flatMap((id) => {
+      const f = byId.get(id);
+      return f && f.type !== "folder" ? [{ id: f.id, path: f.path }] : [];
+    });
+  }, [files, fileTabs.open]);
+  const onTabActivate = useStableCallback((id: string) => {
+    setActiveFileIdState(id);
+    // The dock does not see presses on a file's tab, so bringing the editor's panel forward is done here.
+    if (!workspace.isVisible("editor")) dock.show("editor");
+  });
+  const onTabPin = useStableCallback((id: string) => setFileTabs((prev) => pinTab(prev, id)));
+  const onTabMove = useStableCallback((id: string, to: number) => setFileTabs((prev) => moveTab(prev, id, to)));
+  const onTabsResize = useStableCallback(() => dock.refitTabs());
+  const onTabMaximize = useStableCallback(() => dock.toggleMaximized("editor"));
+  const editorTab = (
+    <FileTabs
+      tabs={tabList}
+      active={activeFileId || null}
+      preview={fileTabs.preview}
+      front={workspace.isVisible("editor")}
+      onActivate={onTabActivate}
+      onPin={onTabPin}
+      onClose={closeFiles}
+      onMove={onTabMove}
+      onResize={onTabsResize}
+      maximized={workspace.maximized === "editor"}
+      canMaximize={workspace.maximized !== null || !workspace.narrow}
+      onToggleMaximized={onTabMaximize}
+    />
+  );
   const activePath = useMemo(
     () => files.find((f) => f.id === activeFileId)?.path || null,
     [files, activeFileId],
@@ -1685,6 +1764,7 @@ export function EditorView({
           onSetMain={canEdit ? onSetMain : undefined}
           onShowHistory={showHistoryFor}
           onFileSelect={setActiveFileId}
+          onFileOpen={pinFile}
           onFileCreate={onFileCreate}
           onFolderCreate={onFolderCreate}
           onFileRename={onFileRename}
@@ -1780,7 +1860,12 @@ export function EditorView({
             </div>
           )}
 
-          {activeFileItem?.binary ? (
+          {!activeFileItem ? (
+            <div className="flex flex-1 flex-col items-center justify-center gap-1 px-6 text-center">
+              <p className="type-base text-foreground">No file is open</p>
+              <p className="type-small text-muted-foreground">Open one from the Files panel. A single click previews it; a double click keeps it open.</p>
+            </div>
+          ) : activeFileItem.binary ? (
             <BinaryPreview projectId={projectId} fileId={activeFileItem.id} path={activeFileItem.path} />
           ) : (
           <ErrorBoundary label="The editor" resetKeys={[activeFileId]}>
@@ -2137,7 +2222,7 @@ export function EditorView({
       />
 
       <div className="flex-1 min-h-0 overflow-hidden">
-        <DockWorkspace workspace={workspace} panels={panels} titles={panelTitles} badges={panelBadges} mounted={assistantFloating ? FLOATING_ASSISTANT : undefined} />
+        <DockWorkspace workspace={workspace} panels={panels} titles={panelTitles} badges={panelBadges} mounted={assistantFloating ? FLOATING_ASSISTANT : undefined} tabContent={{ editor: editorTab }} />
         <EditorTour open={tour.open} onClose={tour.close} />
         {user && (
           <CommentLayer

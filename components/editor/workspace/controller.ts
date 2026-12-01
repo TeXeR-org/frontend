@@ -262,7 +262,8 @@ export class DockController {
     const onDoubleClick = (event: MouseEvent) => {
       const tab = event.target instanceof Element ? event.target.closest<HTMLElement>(".dv-tab") : null;
       const id = tab?.dataset.tabPanelId;
-      if (!tab || !isPanelId(id) || (event.target as Element).closest("[data-dock-tab-close]")) return;
+      // A double click on a file's tab keeps that file open (FileTabs); it does not maximize the editor.
+      if (!tab || !isPanelId(id) || (event.target as Element).closest("[data-dock-tab-close], [data-file-tab]")) return;
       this.toggleMaximized(id);
     };
     const onKeyDown = (event: KeyboardEvent) => {
@@ -361,6 +362,11 @@ export class DockController {
     };
   }
 
+  /** Lays the tab strips out again after a tab's own content changed width (a file opened or closed in the editor's tab). */
+  refitTabs(): void {
+    this.fitTabs(false);
+  }
+
   /** Fits every group's tab strip to its width (see tabs.ts) and notes which tabs are left for the "more tabs" menus. */
   private fitTabs(reveal: boolean): void {
     const container = this.container;
@@ -406,6 +412,8 @@ export class DockController {
   private createTab(id: string): ITabRenderer {
     const element = document.createElement("div");
     element.className = "dock-tab";
+    // The editor's tab holds the open files' tabs (FileTabs), styled apart from the dock's own (globals.css).
+    element.dataset.tabPanel = id;
     let mount: TabMount | null = null;
     return {
       element,

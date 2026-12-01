@@ -3,6 +3,10 @@ const STORAGE_PREFIX = "texer:fileTree:";
 export interface FileTreeState {
   expandedFolderIds: string[];
   activeFileId: string | null;
+  /** The editor's open files, in tab order (lib/editor/file-tabs.ts). Absent in state saved before there were tabs. */
+  openTabs?: string[];
+  /** The preview tab among them. */
+  previewTabId?: string | null;
 }
 
 export function loadFileTreeState(projectId: string): FileTreeState | null {
@@ -15,6 +19,8 @@ export function loadFileTreeState(projectId: string): FileTreeState | null {
     return {
       expandedFolderIds: Array.isArray(parsed.expandedFolderIds) ? parsed.expandedFolderIds : [],
       activeFileId: typeof parsed.activeFileId === "string" ? parsed.activeFileId : null,
+      openTabs: Array.isArray(parsed.openTabs) ? parsed.openTabs.filter((id): id is string => typeof id === "string") : undefined,
+      previewTabId: typeof parsed.previewTabId === "string" ? parsed.previewTabId : null,
     };
   } catch {
     return null;

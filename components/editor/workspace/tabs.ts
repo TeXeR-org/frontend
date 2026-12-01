@@ -3,6 +3,23 @@ import { isPanelId, type PanelId } from "./panels";
 /** The width the "more tabs" button takes at the end of a strip whose tabs do not all fit. The button's own width (DockWorkspace) must match. */
 export const OVERFLOW_BUTTON_WIDTH = 36;
 
+/** The narrowest the editor's tab gets when other tabs share its strip: room for a file's tab or two, which scroll inside it (FileTabs). */
+export const EDITOR_TAB_MIN_WIDTH = 160;
+
+/**
+ * The editor's tab holds the tabs of the open files, which scroll inside it. It is as wide as they are, and no wider than the room the strip's other tabs leave (never under EDITOR_TAB_MIN_WIDTH), so its files fill the strip the way an editor group's tabs do.
+ */
+function sizeEditorTab(header: HTMLElement, tabs: HTMLElement[]): void {
+  const editor = tabs.find((tab) => tab.querySelector(':scope > .dock-tab[data-tab-panel="editor"]'));
+  if (!editor) return;
+  const files = editor.querySelector<HTMLElement>("[data-file-tabs-content]");
+  const natural = files ? files.offsetWidth : EDITOR_TAB_MIN_WIDTH;
+  const others = tabs.reduce((sum, tab) => (tab === editor ? sum : sum + tab.offsetWidth), 0);
+  const room = header.clientWidth - others;
+  const width = `${Math.ceil(Math.max(EDITOR_TAB_MIN_WIDTH, Math.min(natural, room)))}px`;
+  if (editor.style.width !== width) editor.style.width = width;
+}
+
 /** On a tab that is not wholly inside its strip: it is not drawn, so no label is ever cut off mid-word; it is reached from the "more tabs" menu or with the arrow keys. */
 const CLIPPED = "dock-tab-clipped";
 
@@ -15,6 +32,7 @@ export function fitTabStrip(list: HTMLElement, reveal: boolean): PanelId[] {
   const header = list.closest<HTMLElement>(".dv-tabs-and-actions-container");
   const tabs = Array.from(list.children).filter((child): child is HTMLElement => child instanceof HTMLElement && child.classList.contains("dv-tab"));
   if (!header || tabs.length === 0) return [];
+  sizeEditorTab(header, tabs);
 
   const widths = tabs.map((tab) => tab.offsetWidth);
   const starts: number[] = [];
