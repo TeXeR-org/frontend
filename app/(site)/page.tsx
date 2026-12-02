@@ -10,6 +10,8 @@ import { PricingSection } from "@/components/essential/home/PricingSection";
 import { FAQSection } from "@/components/essential/home/FAQSection";
 import { CTASection } from "@/components/essential/home/CTASection";
 import { siteConfig } from "@/config/site";
+import { JsonLd } from "@/components/essential/JsonLd";
+import { homeJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
   // The home page is the site, so its title is the name and what it is, without the " | TeXeR" every other page adds.
@@ -35,6 +37,8 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="flex flex-col">
+      {/* The site's name and publisher, for search engines: the name the results show above the address. */}
+      <JsonLd data={homeJsonLd()} />
       <HeroSection />
       <InstitutionsBand />
       <TikzCarousel />

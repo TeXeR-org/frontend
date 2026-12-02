@@ -31,6 +31,17 @@ function requestProtocol(request: NextRequest): string {
   return (request.headers.get('x-forwarded-proto') ?? request.nextUrl.protocol.replace(':', '')).split(',')[0].trim() || 'https'
 }
 
+/**
+ * The panel's sections (the folders in app/admin). On the admin host, any other path is the public site's (a page someone linked or a crawler found there, like /docs/compiling), and is sent to the site itself, so it is never a second copy of a site page under admin.<domain>. A new section of the panel goes here too.
+ */
+const ADMIN_SECTIONS = new Set(['', 'users', 'sessions', 'keys', 'billing', 'content', 'storage', 'ai', 'emails', 'audit', 'system', 'compiler'])
+
+/** The panel is never for search engines: every answer from the admin host, and from /admin anywhere, says so in a header as well as in the pages' own meta tag. A header covers what has no meta tag (redirects, files, errors). */
+function noIndex(response: NextResponse): NextResponse {
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive')
+  return response
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const host = requestHost(request)
@@ -45,20 +56,26 @@ export function proxy(request: NextRequest) {
   const inAdmin = pathname === '/admin' || pathname.startsWith('/admin/')
   if (host.startsWith('admin.')) {
     // Files from public/ (the country flags, the web manifest) and the app's generated files (icon, manifest.webmanifest) are served as they are: no panel page has a dot in its last segment, and mapping these under /admin answered 404.
-    if (/\.[a-z0-9]+$/i.test(pathname)) return NextResponse.next()
+    if (/\.[a-z0-9]+$/i.test(pathname)) return noIndex(NextResponse.next())
     const url = request.nextUrl.clone()
     if (inAdmin) {
       // Built from the host the visitor asked for: behind the platform's proxy the request's own URL can name an internal address.
-      return NextResponse.redirect(`${requestProtocol(request)}://${host}${pathname.slice('/admin'.length) || '/'}${request.nextUrl.search}`, 308)
+      return noIndex(NextResponse.redirect(`${requestProtocol(request)}://${host}${pathname.slice('/admin'.length) || '/'}${request.nextUrl.search}`, 308))
+    }
+    // A site page asked for on the panel's host: the site has it, at the same path.
+    const section = pathname.split('/')[1] ?? ''
+    if (!ADMIN_SECTIONS.has(section)) {
+      const site = siteDomain() || host.slice('admin.'.length)
+      return noIndex(NextResponse.redirect(`${requestProtocol(request)}://${site}${pathname}${request.nextUrl.search}`, 308))
     }
     url.pathname = pathname === '/' ? '/admin' : `/admin${pathname}`
-    return NextResponse.rewrite(url)
+    return noIndex(NextResponse.rewrite(url))
   }
   if (inAdmin) {
     // On the site's own domain the panel is not at /admin: it is at admin.<domain>. Anywhere else (localhost, a preview address) there is no such host, so the panel stays here.
     const domain = siteDomain()
-    if (domain && host === domain) return NextResponse.redirect(`https://admin.${domain}${pathname.slice('/admin'.length) || '/'}${request.nextUrl.search}`, 308)
-    return NextResponse.next()
+    if (domain && host === domain) return noIndex(NextResponse.redirect(`https://admin.${domain}${pathname.slice('/admin'.length) || '/'}${request.nextUrl.search}`, 308))
+    return noIndex(NextResponse.next())
   }
 
   // A Docs, Learn, or Library page with .md appended (/docs/compiling.md) is that page as plain Markdown, for AI assistants and other readers of text. The copies are built by app/md.

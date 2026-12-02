@@ -34,6 +34,17 @@ const website: Node = {
   publisher: { "@id": ORGANIZATION_ID },
 };
 
+/**
+ * The home page's structured data: the site and its publisher. Search engines take a site's name from the WebSite on its home page (Google's site names), so without this the results show the bare domain ("texer.org") instead of "TeXeR".
+ */
+export function homeJsonLd(): Node {
+  return {
+    "@context": "https://schema.org",
+    // The home page's own address, with its slash, as Google's site-name examples give it.
+    "@graph": [{ ...website, url: absoluteUrl("/").replace(/\/?$/, "/"), alternateName: ["TeXeR LaTeX", "texer.org"] }, organization],
+  };
+}
+
 function pageId(page: SeoPage): string {
   return `${absoluteUrl(page.path)}#page`;
 }

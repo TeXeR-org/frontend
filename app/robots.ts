@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { headers } from "next/headers"
 import { absoluteUrl } from "@/lib/seo/pages"
 
 /** The signed-in app, the operators' panel, invitations, and the API: nothing there is for a crawler. /md/ is where the .md copies are built; they are read at the pages' own addresses (/docs/compiling.md). */
@@ -14,7 +15,12 @@ const PUBLIC = ["/", "/docs", "/learn", "/library", "/llms.txt", "/llms-full.txt
  */
 const AI_AGENTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot"]
 
-export default function robots(): MetadataRoute.Robots {
+/**
+ * On the operators' panel's host (admin.<domain>) there is nothing for a crawler and no sitemap. Crawling stays allowed there on purpose: a page is dropped from search only when a crawler can fetch it and read its noindex (every answer from that host carries X-Robots-Tag: noindex, see proxy.ts) or follow its redirect to the site. Blocking it here would keep any address already indexed in the results, with no way to learn it should go.
+ */
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const host = ((await headers()).get("x-forwarded-host") ?? (await headers()).get("host") ?? "").split(",")[0].trim().toLowerCase()
+  if (host.startsWith("admin.")) return { rules: { userAgent: "*", allow: "/" } }
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: PRIVATE },
