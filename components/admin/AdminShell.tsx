@@ -1,25 +1,15 @@
 "use client";
 
-import { Suspense, createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Suspense, createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import { BrandMarks } from "@/components/BrandMarks";
-import { ChevronUp, CreditCard, ExternalLink, FileStack, Globe, HardDrive, KeyRound, LayoutDashboard, LogOut, Mail, Monitor, Moon, ScrollText, Search, Server, Sparkles, Sun, Terminal, Users } from "@/components/icons";
-import { Avatar } from "@/components/people/Avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { CreditCard, ExternalLink, FileStack, Globe, HardDrive, KeyRound, LayoutDashboard, Mail, Menu, ScrollText, Search, Server, Sparkles, Terminal, Users } from "@/components/icons";
+import { ProfileMenu } from "@/components/essential/account/ProfileMenu";
+import { AppSidebar } from "@/components/essential/dashboard/DashboardSidebar";
+import type { NavGroup } from "@/components/essential/dashboard/nav";
+import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
+import { useElementWidth } from "@/hooks/useElementWidth";
 import { AuthCard, authInput } from "@/components/essential/auth/AuthFrame";
 import { VerificationModal } from "@/components/essential/auth/OTPModal";
 import { ModeToggle } from "@/components/essential/layout/ModeToggle";
@@ -31,7 +21,7 @@ import { adminAPI, type AdminMe } from "@/lib/api/admin";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 import { AdminLink, useAdminBase, useAdminData, useSiteHome } from "./parts";
-import { AdminJump, JumpButton, type JumpPage } from "./AdminJump";
+import { AdminJump, type JumpPage } from "./AdminJump";
 import { LoadingScreen } from "@/components/essential/status/LoadingScreen";
 import { StatusPage } from "@/components/essential/status/StatusPage";
 
@@ -205,85 +195,6 @@ async function signOut(base: string) {
   window.location.assign(base || "/");
 }
 
-const THEMES = [
-  { value: "system", label: "System", icon: Monitor },
-  { value: "light", label: "Light", icon: Sun },
-  { value: "dark", label: "Dark", icon: Moon },
-] as const;
-
-const noop = () => () => {};
-
-/**
- * The administrator's own row at the foot of the sidebar: face, name, and address, opening a menu with the theme, a way back to the site, and Sign out. On a narrow screen only the face shows, at the end of the top bar.
- */
-function AccountMenu({ admin, compact = false }: { admin: AdminMe; compact?: boolean }) {
-  const { user } = useAuth();
-  const base = useAdminBase();
-  const site = useSiteHome();
-  const { theme, setTheme } = useTheme();
-  const mounted = useSyncExternalStore(noop, () => true, () => false);
-  const current = THEMES.find((t) => t.value === (mounted ? theme : "system")) ?? THEMES[0];
-  const person = { id: admin.id, name: admin.name, email: admin.email, avatarUrl: user?.id === admin.id ? user.avatarUrl : null };
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        {compact ? (
-          <button type="button" aria-label={`Account menu for ${admin.name}`} className="grid size-[var(--control-height)] place-items-center rounded-full transition-colors hover:bg-surface-hover data-[state=open]:bg-surface-hover">
-            <Avatar person={person} size="md" decorative />
-          </button>
-        ) : (
-          <button type="button" aria-label={`Account menu for ${admin.name}`} className="flex h-12 w-full items-center gap-2.5 rounded-[var(--radius)] px-2 text-start transition-colors hover:bg-surface-hover data-[state=open]:bg-surface-hover">
-            <Avatar person={person} size="md" decorative />
-            <span className="flex min-w-0 flex-1 flex-col leading-tight">
-              <span className="truncate type-base font-medium">{admin.name}</span>
-              <span className="truncate type-small text-muted-foreground">{admin.email}</span>
-            </span>
-            <ChevronUp aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-          </button>
-        )}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent side={compact ? "bottom" : "top"} align={compact ? "end" : "start"} sideOffset={6} className={cn("min-w-60", !compact && "w-[var(--radix-dropdown-menu-trigger-width)]")}>
-        <DropdownMenuLabel className="flex items-center gap-3 px-2 py-2">
-          <Avatar person={person} size="lg" decorative />
-          <span className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate type-base font-medium">{admin.name}</span>
-            <span className="truncate type-small font-normal text-muted-foreground">{admin.email}</span>
-            <span className="type-small font-normal text-muted-foreground">{admin.root ? "Root administrator" : "Administrator"}</span>
-          </span>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger className="h-10">
-            <current.icon className="size-4 text-muted-foreground" />
-            <span className="flex-1">Theme</span>
-            <span className="text-muted-foreground">{current.label}</span>
-          </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent className="min-w-40">
-            <DropdownMenuRadioGroup value={current.value} onValueChange={setTheme}>
-              {THEMES.map((t) => (
-                <DropdownMenuRadioItem key={t.value} value={t.value} className="h-10">
-                  {t.label}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuSubContent>
-        </DropdownMenuSub>
-        <DropdownMenuItem asChild className="h-10">
-          <a href={site}>
-            <ExternalLink />
-            Back to TeXeR
-          </a>
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem className="h-10" onSelect={() => void signOut(base)}>
-          <LogOut />
-          Sign out
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
-
 const AdminMeContext = createContext<AdminMe | null>(null);
 
 /** The administrator who is signed in, for a page that shows a control only to the root account. */
@@ -365,10 +276,35 @@ export function AdminShell({ children }: { children: ReactNode }) {
   );
 }
 
-/** The signed-in panel: the sidebar (Jump to, the grouped pages, the account) and the page. */
+const COLLAPSED_KEY = "texer-admin-sidebar-collapsed";
+
+/** The signed-in panel: the site's own sidebar (Jump to, the grouped pages, the administrator's account), an icon rail when collapsed or at medium widths, a drawer on a phone, and the page. */
 function Panel({ admin, isActive, children }: { admin: AdminMe; isActive: (to: string) => boolean; children: ReactNode }) {
   const signals = usePolledSignals();
+  const base = useAdminBase();
+  const site = useSiteHome();
+  const pathname = usePathname();
   const [jumping, setJumping] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerPath, setDrawerPath] = useState(pathname);
+  if (drawerPath !== pathname) {
+    setDrawerPath(pathname);
+    setDrawerOpen(false);
+  }
+
+  // Collapsed to the rail by choice on a wide screen (saved in this browser); at medium widths a rail unless opened.
+  const [savedCollapsed, setSavedCollapsed] = useState(() => typeof window !== "undefined" && localStorage.getItem(COLLAPSED_KEY) === "true");
+  const [shellRef, shellWidth] = useElementWidth<HTMLDivElement>();
+  const isMedium = shellWidth >= 640 && shellWidth < 1024;
+  const [mediumExpanded, setMediumExpanded] = useState(false);
+  const collapsed = isMedium ? !mediumExpanded : savedCollapsed;
+  const toggle = () => {
+    if (isMedium) return setMediumExpanded((open) => !open);
+    setSavedCollapsed((was) => {
+      localStorage.setItem(COLLAPSED_KEY, String(!was));
+      return !was;
+    });
+  };
 
   // ⌘K or Ctrl+K anywhere in the panel.
   useEffect(() => {
@@ -382,58 +318,53 @@ function Panel({ admin, isActive, children }: { admin: AdminMe; isActive: (to: s
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const href = (to: string) => `${base}${to}` || "/";
+  const groups: NavGroup[] = NAV.map((group) => ({
+    id: group.label ?? "overview",
+    label: group.label ?? "",
+    items: group.items.map(({ to, label, icon, signal }) => ({ title: label, url: href(to), icon, trailing: signal ? <NavSignal kind={signal} signals={signals} /> : undefined })),
+  }));
+  const current = (_: string | null, url: string) => isActive(url === "/" ? "" : url.slice(base.length));
+  const account = ({ collapsed: rail, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) => (
+    <ProfileMenu collapsed={rail} onNavigate={onNavigate} links={[{ title: "Back to TeXeR", href: site, icon: ExternalLink }]} role={admin.root ? "Root administrator" : "Administrator"} onLogout={() => void signOut(base)} />
+  );
+  const sidebar = { groups, current, home: { href: href(""), label: "Admin overview" }, tag: "Admin", searchLabel: "Jump to", dock: null, account };
+
   return (
     <SignalsContext.Provider value={signals}>
-    <div className="flex min-h-dvh flex-col bg-background text-foreground @min-[56rem]:flex-row">
-      <aside className="flex shrink-0 flex-col border-line @max-[56rem]:border-b @min-[56rem]:sticky @min-[56rem]:top-0 @min-[56rem]:h-dvh @min-[56rem]:w-60 @min-[56rem]:border-e">
-        <div className="flex h-14 shrink-0 items-center justify-between gap-3 px-4">
-          <AdminLink to="" aria-label="Admin overview" className="inline-flex items-center gap-3">
-            <BrandMarks.logo className="h-[18px] w-auto fill-foreground" />
-            <span className="type-small font-medium text-muted-foreground">Admin</span>
-          </AdminLink>
-          <span className="flex items-center gap-1 @min-[56rem]:hidden">
-            <button type="button" onClick={() => setJumping(true)} aria-label="Jump to" className="grid size-[var(--control-height)] place-items-center rounded-full text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground">
-              <Search className="size-4" />
-            </button>
-            <AccountMenu admin={admin} compact />
-          </span>
+      <div ref={shellRef} className="flex h-dvh overflow-hidden bg-background text-foreground">
+        <div className="hidden shrink-0 @min-[40rem]:block">
+          <AppSidebar collapsed={collapsed} onCollapse={toggle} onSearch={() => setJumping(true)} {...sidebar} />
         </div>
-        <div className="hidden px-2 pb-2 @min-[56rem]:block">
-          <JumpButton onClick={() => setJumping(true)} />
-        </div>
-        <nav aria-label="Admin" className="flex gap-1 overflow-x-auto px-2 pb-2 [scrollbar-width:none] @min-[56rem]:flex-1 @min-[56rem]:flex-col @min-[56rem]:gap-4 @min-[56rem]:overflow-y-auto @min-[56rem]:pt-1">
-          {NAV.map((group) => (
-            <div key={group.label ?? "top"} role="group" aria-label={group.label ?? undefined} className="contents @min-[56rem]:flex @min-[56rem]:flex-col @min-[56rem]:gap-0.5">
-              {group.label && <p className="hidden px-3 pb-1 type-micro font-medium text-muted-foreground @min-[56rem]:block">{group.label}</p>}
-              {group.items.map(({ to, label, icon: Icon, signal }) => (
-                <AdminLink
-                  key={to}
-                  to={to}
-                  aria-current={isActive(to) ? "page" : undefined}
-                  className={cn(
-                    "flex h-9 shrink-0 items-center gap-2.5 rounded-[var(--radius-item)] px-3 type-base whitespace-nowrap text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground",
-                    isActive(to) && "bg-surface font-medium text-foreground",
-                  )}
-                >
-                  <Icon className="size-4 shrink-0" />
-                  <span className="flex-1">{label}</span>
-                  <NavSignal kind={signal} signals={signals} />
-                </AdminLink>
-              ))}
+        <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
+          {/* Phone header: the menu opens the same sidebar as a drawer from the start edge. */}
+          <header className="z-40 flex h-14 shrink-0 items-center gap-2 border-b border-line bg-background px-3 @min-[40rem]:hidden">
+            <Button variant="ghost" size="icon" aria-label="Open menu" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}>
+              <Menu aria-hidden className="size-4" />
+            </Button>
+            <AdminLink to="" aria-label="Admin overview" className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2.5">
+              <BrandMarks.logo className="h-5 w-auto fill-foreground" />
+              <span className="type-base font-medium text-muted-foreground">Admin</span>
+            </AdminLink>
+            <Button variant="ghost" size="icon" className="ms-auto" aria-label="Jump to" onClick={() => setJumping(true)}>
+              <Search aria-hidden className="size-4" />
+            </Button>
+            <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} direction="left">
+              <DrawerContent className="w-[min(300px,85%)] border-line">
+                <DrawerTitle className="sr-only">Menu</DrawerTitle>
+                <DrawerDescription className="sr-only">The admin panel&apos;s pages and your account</DrawerDescription>
+                <AppSidebar drawer={{ onClose: () => setDrawerOpen(false) }} onSearch={() => (setDrawerOpen(false), setJumping(true))} {...sidebar} />
+              </DrawerContent>
+            </Drawer>
+          </header>
+          <main className="@container relative w-full min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
+            <div className="mx-auto flex w-full max-w-[84rem] flex-col gap-6 px-4 py-6 @min-[40rem]:px-8 @min-[40rem]:py-8">
+              {/* Pages read their list state from the address, which needs a boundary to render on the server. */}
+              <Suspense fallback={null}>{children}</Suspense>
             </div>
-          ))}
-        </nav>
-        <div className="hidden shrink-0 border-t border-line p-2 @min-[56rem]:block">
-          <AccountMenu admin={admin} />
+          </main>
         </div>
-      </aside>
-      <main className="min-w-0 flex-1">
-        <div className="mx-auto flex w-full max-w-[84rem] flex-col gap-6 px-4 py-6 @min-[40rem]:px-8 @min-[40rem]:py-8">
-          {/* Pages read their list state from the address, which needs a boundary to render on the server. */}
-          <Suspense fallback={null}>{children}</Suspense>
-        </div>
-      </main>
-    </div>
+      </div>
       <AdminJump pages={PAGES} open={jumping} onOpenChange={setJumping} />
     </SignalsContext.Provider>
   );

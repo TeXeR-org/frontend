@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import { BarChart3, BookOpen, FileCode, FileText, FolderOpen, Home, LayoutTemplate, ScrollText } from "@/components/icons";
 import { settingsSections } from "@/components/essential/settings/sections";
 
-export type NavItem = { title: string; url: string; icon: typeof Home };
+export type NavItem = { title: string; url: string; icon: typeof Home; /** Shown after the name: a count or a status dot. */ trailing?: ReactNode };
 export type NavGroup = { id: string; label: string; items: NavItem[] };
 
 /** The signed-in navigation, in two groups: what you work on, and what you work from. */

@@ -54,7 +54,9 @@ const separator = "mx-1.5";
  *
  * The menu: the name and address, the account's pages, the color mode, and Log out. Signed out, the trigger is a placeholder face and the menu offers Log in and Sign up.
  */
-export function ProfileMenu({ compact = false, collapsed = false, destinations = ["profile", "settings", "ai", "billing", "help"], signedOutDestinations = [], onNavigate, className }: { compact?: boolean; /** The sidebar is closed to its rail: only the face shows. */ collapsed?: boolean; destinations?: ProfileDestination[]; /** Pages listed under Log in and Sign up while signed out, for pages that need no account. */ signedOutDestinations?: ProfileDestination[]; /** Called when a link in the menu is followed (a drawer closes itself). */ onNavigate?: () => void; className?: string }) {
+export type ProfileLink = { title: string; href: string; icon: (typeof DESTINATIONS)[ProfileDestination]["icon"] };
+
+export function ProfileMenu({ compact = false, collapsed = false, destinations = ["profile", "settings", "ai", "billing", "help"], links, role, onLogout, signedOutDestinations = [], onNavigate, className }: { compact?: boolean; /** The sidebar is closed to its rail: only the face shows. */ collapsed?: boolean; destinations?: ProfileDestination[]; /** Links in place of the account's pages (the admin panel's way back to the site). */ links?: ProfileLink[]; /** A third line under the address (the admin panel's "Root administrator"). */ role?: string; /** Signs out in place of the site's Log out, which goes to /login (a host without one signs out its own way). */ onLogout?: () => void; /** Pages listed under Log in and Sign up while signed out, for pages that need no account. */ signedOutDestinations?: ProfileDestination[]; /** Called when a link in the menu is followed (a drawer closes itself). */ onNavigate?: () => void; className?: string }) {
   const { user, isInitialized, logout } = useAuth();
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(noop, () => true, () => false);
@@ -127,13 +129,13 @@ export function ProfileMenu({ compact = false, collapsed = false, destinations =
         <DropdownMenuLabel className="rr-block flex flex-col gap-1 px-2.5 py-2 font-normal">
           <span className="truncate type-base font-medium text-foreground">{user ? name : "Welcome to TeXeR"}</span>
           <span className="truncate type-tiny text-muted-foreground">{user ? user.email : "Sign in to open your dashboard"}</span>
+          {user && role && <span className="truncate type-tiny text-muted-foreground">{role}</span>}
         </DropdownMenuLabel>
         <DropdownMenuSeparator className={separator} />
         {user ? (
-          destinations.map((id) => {
-            const page = DESTINATIONS[id];
+          (links ?? destinations.map((id) => DESTINATIONS[id])).map((page) => {
             return (
-              <DropdownMenuItem key={id} asChild className={item}>
+              <DropdownMenuItem key={page.href} asChild className={item}>
                 <Link href={page.href} onClick={onNavigate}>
                   <page.icon />
                   {page.title}
@@ -187,7 +189,7 @@ export function ProfileMenu({ compact = false, collapsed = false, destinations =
         {user && (
           <>
             <DropdownMenuSeparator className={separator} />
-            <DropdownMenuItem variant="destructive" className={item} onSelect={() => logout()}>
+            <DropdownMenuItem variant="destructive" className={item} onSelect={() => (onLogout ? onLogout() : logout())}>
               <LogOut />
               Log out
             </DropdownMenuItem>
