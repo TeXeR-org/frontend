@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState, type ComponentType } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-import { Shortcut } from "@/components/ui/kbd";
-import { Search } from "@/components/icons";
+import type { Icon } from "@/components/icons";
 import { adminAPI, type AdminUserRow } from "@/lib/api/admin";
 import { Pill, StatusPill, useAdminBase } from "./parts";
 import { title } from "./format";
@@ -12,7 +11,7 @@ import { title } from "./format";
 export interface JumpPage {
   to: string;
   label: string;
-  icon: ComponentType<{ className?: string }>;
+  icon: Icon;
   /** Other words that find it ("payments" for Billing). */
   keywords?: string;
 }
@@ -98,16 +97,5 @@ export function AdminJump({ pages, open, onOpenChange }: { pages: readonly JumpP
         )}
       </CommandList>
     </CommandDialog>
-  );
-}
-
-/** The sidebar's way into Jump to: looks like a search field, and shows its shortcut. */
-export function JumpButton({ onClick }: { onClick: () => void }) {
-  return (
-    <button type="button" onClick={onClick} className="field flex h-9 w-full items-center gap-2 px-2.5 text-start type-base text-muted-foreground transition-colors hover:text-foreground">
-      <Search aria-hidden className="size-4 shrink-0" />
-      <span className="flex-1 truncate">Jump to</span>
-      <Shortcut keys="Mod+K" />
-    </button>
   );
 }
