@@ -123,7 +123,7 @@
   --muted-foreground: oklch(0.725 0 none);
   --line: oklch(0.312 0 none);
   --focus: oklch(0.86 0 none);
-  /* The primary is the other palette's ground: the light ground here, ink on it. */
+  /* The primary is a near-white here, ink on it. */
   --accent: oklch(0.958 0 none);
   --on-accent: oklch(0.15 0 none);
   --success: oklch(0.76 0.15 154);
@@ -153,11 +153,12 @@
 :root[data-mode="light"],
 [data-palette="light"] {
   color-scheme: light;
-  --background: oklch(0.958 0 none);
-  --panel: oklch(0.982 0 none);
-  --card: oklch(1 0 none);
-  --surface: oklch(1 0 none);
-  --surface-hover: oklch(0.962 0 none);
+  /* The mirror of dark: the page is the lightest ground, panes and cards a step greyer, controls greyer again. */
+  --background: oklch(0.99 0 none);
+  --panel: oklch(0.967 0 none);
+  --card: oklch(0.967 0 none);
+  --surface: oklch(0.94 0 none);
+  --surface-hover: oklch(0.915 0 none);
   --foreground: oklch(0.17 0 none);
   --muted-foreground: oklch(0.48 0 none);
   --line: oklch(0.875 0 none);
