@@ -15,9 +15,9 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { useAuth } from "@/lib/auth-context";
 import { settingsAPI } from "@/lib/api";
 import { countryName } from "@/components/admin/format";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
 import { asTime } from "@/lib/utils";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 
 const getDeviceIcon = (deviceType: string) => {
   switch (deviceType.toLowerCase()) {

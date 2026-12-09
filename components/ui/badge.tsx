@@ -1,10 +1,10 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
-import { Badge as KitBadge, badgeClass, type BadgeTone } from "@thry/ui/feedback/Badge";
+import { Badge as KitBadge, badgeClass, type BadgeTone } from "@razzui/ui/feedback/Badge";
 
 import { cn } from "@/lib/utils";
 
-/* The app's Badge, drawn by @thry/ui's: a 20px chip at the inset radius in 11px semibold type, its tone on an 18% tint of itself. shadcn/ui's variants map onto the kit's tones (default to accent, secondary to neutral, destructive to danger, and outline to neutral on no plate inside a hairline), so every badge in the app takes the kit's look at once; `tone` picks any kit tone or named hue directly and wins over `variant`. New code imports the kit's Badge directly (@thry/ui/feedback/Badge). */
+/* The app's Badge, drawn by @razzui/ui's: a 20px chip at the inset radius in 11px semibold type, its tone on an 18% tint of itself. shadcn/ui's variants map onto the kit's tones (default to accent, secondary to neutral, destructive to danger, and outline to neutral on no plate inside a hairline), so every badge in the app takes the kit's look at once; `tone` picks any kit tone or named hue directly and wins over `variant`. New code imports the kit's Badge directly (@razzui/ui/feedback/Badge). */
 
 type Variant = "default" | "secondary" | "destructive" | "outline";
 

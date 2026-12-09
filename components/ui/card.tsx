@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-/* A card in @thry/ui's terms: the card fill (bg-card, which each palette sets), one hairline edge, and the kit's card corner and padding (--radius-card, --pad-card), which follow the reader's corner and density settings. No shadow: a kit card is a bordered plate. */
+/* A card in @razzui/ui's terms: the card fill (bg-card, which each palette sets), one hairline edge, and the kit's card corner and padding (--radius-card, --pad-card), which follow the reader's corner and density settings. No shadow: a kit card is a bordered plate. */
 
 function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (

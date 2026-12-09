@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
-import { Check as CheckIcon, ChevronRight as ChevronRightIcon } from "@thry/ui/icons";
-import { cn } from "@thry/ui/lib/utils";
+import { Check as CheckIcon, ChevronRight as ChevronRightIcon } from "@razzui/ui/icons";
+import { cn } from "@razzui/ui/lib/utils";
 import { LayerPortalContext, useAnchorRef, useLayerPortalState } from "@/components/ui/popover";
 
-/* The app's DropdownMenu keeps shadcn/ui's composable Radix parts and draws the kit's Menu (@thry/ui/overlays/Menu), which itself takes a list of items: the .menu-content surface (the popover fill under the glass blur, the glass edge, the popover corner and shadow, the menu entrance), padded at the popover tier, and .menu-item rows (the item corner, a surface-hover fill when highlighted, muted icons that brighten, the danger color for a destructive item), with full-width hairline separators, tiny muted labels and shortcuts, and checks at the end of a row. Like the kit's Menu it is not modal by default, opens 6px from its trigger aligned to the end, and portals into a containing native dialog. */
+/* The app's DropdownMenu keeps shadcn/ui's composable Radix parts and draws the kit's Menu (@razzui/ui/overlays/Menu), which itself takes a list of items: the .menu-content surface (the popover fill under the glass blur, the glass edge, the popover corner and shadow, the menu entrance), padded at the popover tier, and .menu-item rows (the item corner, a surface-hover fill when highlighted, muted icons that brighten, the danger color for a destructive item), with full-width hairline separators, tiny muted labels and shortcuts, and checks at the end of a row. Like the kit's Menu it is not modal by default, opens 6px from its trigger aligned to the end, and portals into a containing native dialog. */
 
 const menuContentClass = "menu-content z-100 flex w-max min-w-44 max-w-72 flex-col gap-0.5 p-(--pad-popover) outline-none";
 const menuItemClass =

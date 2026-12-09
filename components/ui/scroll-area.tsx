@@ -5,7 +5,7 @@ import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 
 import { cn } from "@/lib/utils";
 
-/* Radix's ScrollArea with shadcn/ui's parts, its bar drawn as @thry/ui draws every scrollbar: a thin rounded thumb in the palette's --scrollbar color on no track, a little stronger under the pointer. The viewport shows no ring when focused. The kit's ScrollFade (@thry/ui/foundations/ScrollFade) also fades the overflowing edges; this keeps Radix's custom bar the pages lay out around. */
+/* Radix's ScrollArea with shadcn/ui's parts, its bar drawn as @razzui/ui draws every scrollbar: a thin rounded thumb in the palette's --scrollbar color on no track, a little stronger under the pointer. The viewport shows no ring when focused. The kit's ScrollFade (@razzui/ui/foundations/ScrollFade) also fades the overflowing edges; this keeps Radix's custom bar the pages lay out around. */
 
 function ScrollArea({ className, children, ...props }: React.ComponentProps<typeof ScrollAreaPrimitive.Root>) {
   return (

@@ -2,12 +2,12 @@
 
 import * as React from "react";
 import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
-import { Check as CheckIcon, ChevronRight as ChevronRightIcon } from "@thry/ui/icons";
-import { cn } from "@thry/ui/lib/utils";
+import { Check as CheckIcon, ChevronRight as ChevronRightIcon } from "@razzui/ui/icons";
+import { cn } from "@razzui/ui/lib/utils";
 import { LayerPortalContext, useAnchorRef, useLayerPortalState } from "@/components/ui/popover";
 import { menuCheckClass, menuContentClass, menuItemClass, menuLabelClass, menuSeparatorClass, menuShortcutClass } from "@/components/ui/dropdown-menu";
 
-/* The app's ContextMenu keeps shadcn/ui's composable Radix parts and draws the kit's ContextMenu (@thry/ui/overlays/ContextMenu), which renders the same menu-* surface and rows as the kit's Menu; it shares them with the app's DropdownMenu. Like the kit's it is not modal by default and portals into a containing native dialog. */
+/* The app's ContextMenu keeps shadcn/ui's composable Radix parts and draws the kit's ContextMenu (@razzui/ui/overlays/ContextMenu), which renders the same menu-* surface and rows as the kit's Menu; it shares them with the app's DropdownMenu. Like the kit's it is not modal by default and portals into a containing native dialog. */
 
 function ContextMenu({ modal = false, onOpenChange, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
   const portal = useLayerPortalState();

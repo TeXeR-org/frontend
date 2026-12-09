@@ -38,7 +38,7 @@ import { LayoutTemplate, MoreHorizontal, Search, Loader2 } from "@/components/ic
 import { cn } from "@/lib/utils";
 import { PageHeader, EmptyState } from "@/components/essential/layout/PageHeader";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { TexSource } from "@/components/ui/tex-code";
 import { texLanguageOf } from "@/lib/tex-highlight";
 

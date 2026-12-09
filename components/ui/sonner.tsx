@@ -1,8 +1,8 @@
 "use client";
 
-import { Toaster as KitToaster } from "@thry/ui/feedback/Toast";
+import { Toaster as KitToaster } from "@razzui/ui/feedback/Toast";
 
-/* TeXeR's toaster is @thry/ui's, at the top center as before; lib/toast.ts raises the toasts it shows. */
+/* TeXeR's toaster is @razzui/ui's, at the top center as before; lib/toast.ts raises the toasts it shows. */
 function Toaster() {
   return <KitToaster placement="top" />;
 }

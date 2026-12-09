@@ -74,8 +74,8 @@ const config = {
 
   serverExternalPackages: [],
 
-  // Thry's component kit ships TypeScript source, so Next compiles it with the app.
-  transpilePackages: ["@thry/ui"],
+  // The component kit, RazzUI, ships TypeScript source, so Next compiles it with the app.
+  transpilePackages: ["@razzui/ui"],
 
   experimental: {
     agentUpgrade: false,

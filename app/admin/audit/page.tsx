@@ -4,7 +4,7 @@ import { count, dateTime, title } from "@/components/admin/format";
 import { AdminLink, Country, LoadState, Pager, Pill, outcomeTone, sortOf, sortParams, useAdminData, useListParams, useSearchBox } from "@/components/admin/parts";
 import { PageHeader } from "@/components/essential/layout/PageHeader";
 import { Search } from "@/components/icons";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";

@@ -5,7 +5,7 @@ import { OTPInput, OTPInputContext } from "input-otp";
 
 import { cn } from "@/lib/utils";
 
-/* One-time code cells in the look of @thry/ui's OtpInput (auth/OtpInput.tsx): each digit its own recessed well at the leaf radius, 16px semibold tabular figures, the active cell marked by its border in the focus color and nothing else, the failure border when aria-invalid, and the kit's short bar between halves. input-otp keeps the behavior and the shadcn/ui API the settings page uses. */
+/* One-time code cells in the look of @razzui/ui's OtpInput (auth/OtpInput.tsx): each digit its own recessed well at the leaf radius, 16px semibold tabular figures, the active cell marked by its border in the focus color and nothing else, the failure border when aria-invalid, and the kit's short bar between halves. input-otp keeps the behavior and the shadcn/ui API the settings page uses. */
 function InputOTP({ className, containerClassName, ...props }: React.ComponentProps<typeof OTPInput> & { containerClassName?: string }) {
   return (
     <OTPInput

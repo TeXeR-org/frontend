@@ -2,12 +2,12 @@
 
 import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { Check as CheckIcon, ChevronDown as ChevronDownIcon, ChevronUp as ChevronUpIcon } from "@thry/ui/icons";
-import { selectChevron, selectGroup, selectItemCheck, selectItemLabel } from "@thry/ui/pickers/Select";
-import { cn } from "@thry/ui/lib/utils";
+import { Check as CheckIcon, ChevronDown as ChevronDownIcon, ChevronUp as ChevronUpIcon } from "@razzui/ui/icons";
+import { selectChevron, selectGroup, selectItemCheck, selectItemLabel } from "@razzui/ui/pickers/Select";
+import { cn } from "@razzui/ui/lib/utils";
 import { LayerPortalContext, useAnchorRef, useLayerPortalState } from "@/components/ui/popover";
 
-/* The app's Select keeps shadcn/ui's composable Radix parts and draws the kit's Select (@thry/ui/pickers/Select), which itself takes a list of options: the trigger is a .control field (the field fill, a line edge that only changes color on hover, focus, and while open, the control height) with the kit's turning chevron, and the list is the kit's popover surface below the trigger, padded at the popover tier, with item-cornered rows, a surface-hover fill when highlighted, a check at the end of the chosen row, small uppercase group labels, and full-width hairline separators. It portals into a containing native dialog as the kit's does. */
+/* The app's Select keeps shadcn/ui's composable Radix parts and draws the kit's Select (@razzui/ui/pickers/Select), which itself takes a list of options: the trigger is a .control field (the field fill, a line edge that only changes color on hover, focus, and while open, the control height) with the kit's turning chevron, and the list is the kit's popover surface below the trigger, padded at the popover tier, with item-cornered rows, a surface-hover fill when highlighted, a check at the end of the chosen row, small uppercase group labels, and full-width hairline separators. It portals into a containing native dialog as the kit's does. */
 
 function Select({ onOpenChange, ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) {
   const portal = useLayerPortalState();

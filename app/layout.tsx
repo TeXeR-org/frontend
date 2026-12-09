@@ -10,7 +10,7 @@ import { SiteHeader } from "@/components/essential/layout/SiteHeader";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth-context";
 import { motionBootScript } from "@/lib/appearance";
-import { RADIUS_STORAGE_KEY, serializeAppearanceScript } from "@thry/ui/lib/themes";
+import { RADIUS_STORAGE_KEY, serializeAppearanceScript, serializeEarlierSettings } from "@razzui/ui/lib/themes";
 import { MotionProvider } from "@/components/essential/layout/MotionProvider";
 import { RecordingGate } from "@/components/essential/site/SessionRecorder";
 
@@ -85,7 +85,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <head>
           <meta name="darkreader-lock" />
           {/* The kit's appearance (palette, radius, motion) applies before first paint, TeXeR's radius seeded first; see lib/appearance.ts for the motion level. */}
-          <script dangerouslySetInnerHTML={{ __html: texerAppearance + serializeAppearanceScript() + texerFallback + motionBootScript }} />
+          <script dangerouslySetInnerHTML={{ __html: serializeEarlierSettings() + texerAppearance + serializeAppearanceScript() + texerFallback + motionBootScript }} />
         </head>
 
         <body

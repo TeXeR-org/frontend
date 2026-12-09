@@ -12,7 +12,7 @@ import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, CheckCircle2
 import { FileTypeIcon } from "@/components/editor/FileTypeIcon";
 import { CommentComposer } from "./review/CommentComposer";
 import { HueSelect, PersonAvatar, QuoteBlock, type Person } from "./review/parts";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { ThreadView, type ThreadActions } from "./review/ThreadView";
 import type { ReviewStore } from "./review/store";
 import { cn } from "@/lib/utils";

@@ -6,7 +6,7 @@ import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { bytes, count } from "@/components/admin/format";
 import { usageAPI } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { usePlansActive } from "@/hooks/usePlansActive";
 
 /** What `GET /usage/current` answers: this month's metered conversions and the upload storage, each against the plan (-1 is unlimited). */

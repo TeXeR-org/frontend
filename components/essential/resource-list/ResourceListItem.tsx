@@ -23,7 +23,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { MoreVertical } from "@/components/icons";
 import { ResourceItem, ResourceItemCallbacks } from "./types";
 import { ActionItem, buildResourceActions } from "./ResourceItemActions";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 
 interface ResourceListItemProps<T extends ResourceItem> {
   item: T;

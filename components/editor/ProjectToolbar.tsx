@@ -26,7 +26,7 @@ import { BrandMarks } from "@/components/BrandMarks";
 import { type RemoteUser } from "@/hooks/useCollaboration";
 import Link from "next/link";
 import { EditableTitle } from "@/components/editor/EditableTitle";
-import { SaveStatus } from "@thry/ui/feedback/SaveStatus";
+import { SaveStatus } from "@razzui/ui/feedback/SaveStatus";
 import type { Workspace } from "@/components/editor/workspace/DockWorkspace";
 import { LAYOUTS } from "@/components/editor/workspace/layouts";
 import { PANELS, PANEL_IDS, type PanelId } from "@/components/editor/workspace/panels";

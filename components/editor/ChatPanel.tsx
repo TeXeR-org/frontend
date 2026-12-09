@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Loader2, MessagesSquare, Send } from "@/components/icons";
 import { MentionField } from "./review/CommentComposer";
 import { MessageBody, PersonAvatar, type Person } from "./review/parts";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 
 /** Messages by one person within this long of each other read as one group under one name. */
 const GROUP_MS = 5 * 60_000;

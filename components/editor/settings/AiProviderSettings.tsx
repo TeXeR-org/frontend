@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { aiAPI, type AiProviderId, type AiProviderInfo, type AiStatus } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { forgetModels } from "@/components/editor/assistant/ai-models";

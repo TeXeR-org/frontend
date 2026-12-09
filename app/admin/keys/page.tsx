@@ -5,7 +5,7 @@ import { count } from "@/components/admin/format";
 import { AdminLink, LoadState, useAdminData, useListParams } from "@/components/admin/parts";
 import { PageHeader } from "@/components/essential/layout/PageHeader";
 import { Segmented } from "@/components/ui/segmented";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { adminAPI, type DayCount } from "@/lib/api/admin";
 import { cn } from "@/lib/utils";
 

@@ -2,12 +2,12 @@
 
 import * as React from "react";
 import { Command as CommandPrimitive } from "cmdk";
-import { Search as SearchIcon } from "@thry/ui/icons";
-import { searchTriggerShortcut } from "@thry/ui/foundations/Shortcut";
-import { cn } from "@thry/ui/lib/utils";
+import { Search as SearchIcon } from "@razzui/ui/icons";
+import { searchTriggerShortcut } from "@razzui/ui/foundations/Shortcut";
+import { cn } from "@razzui/ui/lib/utils";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-/* The app's Command keeps cmdk's composable parts and draws them in the kit's terms. The kit's CommandPalette (@thry/ui/navigation/CommandPalette) takes a list of items, so CommandDialog copies its look instead: a 760px dialog on the card corner, set 12vh from the top, a 56px search row with a muted 20px glyph over a hairline, 44px rows with the item corner and a surface-hover highlight, and small uppercase group headings. Inline (in a popover or a page), the same parts take the kit's menu rows: 32px rows padded like .menu-item, a 40px search row, and the popover padding. */
+/* The app's Command keeps cmdk's composable parts and draws them in the kit's terms. The kit's CommandPalette (@razzui/ui/navigation/CommandPalette) takes a list of items, so CommandDialog copies its look instead: a 760px dialog on the card corner, set 12vh from the top, a 56px search row with a muted 20px glyph over a hairline, 44px rows with the item corner and a surface-hover highlight, and small uppercase group headings. Inline (in a popover or a page), the same parts take the kit's menu rows: 32px rows padded like .menu-item, a 40px search row, and the popover padding. */
 
 /* Whether the parts sit in CommandDialog, which gives them the palette's sizes. */
 const PaletteContext = React.createContext(false);

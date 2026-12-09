@@ -8,7 +8,7 @@
  * variants read.
  */
 
-import { MOTION_STORAGE_KEY } from "@thry/ui/lib/motion";
+import { MOTION_STORAGE_KEY } from "@razzui/ui/lib/motion";
 
 export type MotionPreference = "system" | "full" | "reduced" | "off";
 export type MotionLevel = Exclude<MotionPreference, "system">;

@@ -1,8 +1,8 @@
 import * as React from "react";
-import { Input as KitInput } from "@thry/ui/inputs/Input";
+import { Input as KitInput } from "@razzui/ui/inputs/Input";
 import { cn } from "@/lib/utils";
 
-/* The app's Input, drawn by @thry/ui's: the kit's .control well at the kit's control height, whose border alone changes color on hover, focus, and aria-invalid. The props are the native input's, as shadcn/ui's were; new code imports the kit's Input directly (@thry/ui/inputs/Input). */
+/* The app's Input, drawn by @razzui/ui's: the kit's .control well at the kit's control height, whose border alone changes color on hover, focus, and aria-invalid. The props are the native input's, as shadcn/ui's were; new code imports the kit's Input directly (@razzui/ui/inputs/Input). */
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <KitInput

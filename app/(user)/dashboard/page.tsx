@@ -9,7 +9,7 @@ import { FileText, FolderOpen } from "@/components/icons";
 import { RecentRow, RecentSection, type SectionState } from "@/components/essential/dashboard/RecentSection";
 import { useResource, type ResourceStatus } from "@/hooks/useResource";
 import { formatCount } from "@/lib/utils";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { DashboardHeader, DashboardSkeleton, QuickActions, RECENT } from "@/components/essential/dashboard/DashboardParts";
 
 

@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Meter } from "@/components/admin/charts";
 import { bytes, count, duration } from "@/components/admin/format";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { Facts, LoadState, Pill, useAdminData } from "@/components/admin/parts";
 import { PageHeader } from "@/components/essential/layout/PageHeader";
 import { adminAPI } from "@/lib/api/admin";

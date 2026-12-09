@@ -4,10 +4,10 @@ import { bytes, count, date, title } from "@/components/admin/format";
 import { AdminLink, Country, LoadState, Pager, Pill, StatusPill, planTone, sortOf, sortParams, useAdminData, useListParams, useSearchBox } from "@/components/admin/parts";
 import { PageHeader } from "@/components/essential/layout/PageHeader";
 import { Search } from "@/components/icons";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { adminAPI, type AdminUserRow } from "@/lib/api/admin";
 
 const PLANS = ["all", "free", "pro", "team", "enterprise"];

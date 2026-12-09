@@ -7,7 +7,7 @@ import { ChevronDown, ChevronUp, Copy, ExternalLink, Trash2, X } from "@/compone
 import { LabelChip } from "@/components/essential/resource-list/LabelChip";
 import { Button } from "@/components/ui/button";
 import { formatFileSize } from "@/lib/utils";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { SnipThumb, snipMath } from "./SnipThumb";
 import { TexSource } from "@/components/ui/tex-code";
 

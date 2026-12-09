@@ -10,7 +10,7 @@ import { BarList, ChartCard, DayChart, Meter, StatTile } from "@/components/admi
 import { bytes, count } from "@/components/admin/format"
 import { usageAPI } from "@/lib/api"
 import { cn } from "@/lib/utils"
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime"
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime"
 import { usePlansActive } from "@/hooks/usePlansActive"
 
 /** What `GET /usage/statistics` answers (backend/src/usage/usage.service.ts). Limits of -1 are unlimited. */

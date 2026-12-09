@@ -5,14 +5,14 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { SaveStatus, type SaveState } from "@thry/ui/feedback/SaveStatus";
+import { SaveStatus, type SaveState } from "@razzui/ui/feedback/SaveStatus";
 import { Avatar } from "@/components/people/Avatar"
 import { AvatarChooser, avatarChange, initialAvatarDraft, personWithDraft, type AvatarDraft } from "@/components/people/AvatarPicker"
 import { DeleteAccount } from "@/components/essential/dashboard/DeleteAccount"
 import { useAuth } from "@/lib/auth-context"
 import { API_URL, apiFetch, usersAPI } from "@/lib/api"
 import { cn } from "@/lib/utils"
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime"
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime"
 
 type Details = { name: string; affiliation: string; location: string; bio: string }
 const LIMITS = { name: 100, affiliation: 120, location: 120, bio: 160 }

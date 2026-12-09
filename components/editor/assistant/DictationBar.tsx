@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Loader } from "@thry/ui/feedback/Loader";
-import type { LevelSource } from "@thry/ui/lib/voice";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
-import { LiveWaveform } from "@thry/ui/voice/LiveWaveform";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import type { LevelSource } from "@razzui/ui/lib/voice";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
+import { LiveWaveform } from "@razzui/ui/voice/LiveWaveform";
 import { AlertCircle, Check, X } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import type { DictationState } from "@/hooks/useSpeechRecognition";

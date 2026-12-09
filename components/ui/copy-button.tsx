@@ -1,10 +1,10 @@
 "use client";
 
-import { CopyButton as KitCopyButton } from "@thry/ui/content/CopyButton";
+import { CopyButton as KitCopyButton } from "@razzui/ui/content/CopyButton";
 import { cn } from "@/lib/utils";
 
 /**
- * Copy text to the clipboard, drawn by @thry/ui's CopyButton (its glyph turns to a check, then back; failures say so). It keeps TeXeR's interface: the label is both the accessible name and the word beside the glyph, shown unless showLabel is false.
+ * Copy text to the clipboard, drawn by @razzui/ui's CopyButton (its glyph turns to a check, then back; failures say so). It keeps TeXeR's interface: the label is both the accessible name and the word beside the glyph, shown unless showLabel is false.
  */
 export function CopyButton({
   text,

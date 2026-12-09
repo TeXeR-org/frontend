@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
-import { tabPill } from "@thry/ui/navigation/Tabs";
+import { tabPill } from "@razzui/ui/navigation/Tabs";
 
 import { cn } from "@/lib/utils";
 
-/* Tabs on Radix's behavior in the look of @thry/ui's TabStrip (tray variant), so the pages keep shadcn/ui's parts: the list is the kit's tray (the surface inside a hairline at the tray's corner), and each trigger is the kit's tab pill, muted until hovered, the chosen one lifted on a tint of the ink. Radix marks the chosen trigger with aria-selected, which is what the kit's pill keys on. Focus shows no ring. */
+/* Tabs on Radix's behavior in the look of @razzui/ui's TabStrip (tray variant), so the pages keep shadcn/ui's parts: the list is the kit's tray (the surface inside a hairline at the tray's corner), and each trigger is the kit's tab pill, muted until hovered, the chosen one lifted on a tint of the ink. Radix marks the chosen trigger with aria-selected, which is what the kit's pill keys on. Focus shows no ring. */
 
 function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Root>) {
   return <TabsPrimitive.Root data-slot="tabs" className={cn("flex flex-col gap-2", className)} {...props} />;

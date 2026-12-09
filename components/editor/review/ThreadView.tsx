@@ -27,7 +27,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Check, CheckCircle2, MoreHorizontal, Palette, Pencil, RotateCcw, Trash2 } from "@/components/icons";
 import { CommentComposer } from "./CommentComposer";
 import { HueRadioItems, HueValue, MessageBody, PersonAvatar, QuoteBlock, hueStyle, type Person } from "./parts";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { cn } from "@/lib/utils";
 import { FileTypeIcon } from "@/components/editor/FileTypeIcon";
 

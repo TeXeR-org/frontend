@@ -4,7 +4,7 @@ import { BarList, ChartCard, DayChart, StatTile } from "@/components/admin/chart
 import { bytes, count, title } from "@/components/admin/format";
 import { AdminLink, LoadState, Pill, StatusPill, planTone, useAdminData, useListParams } from "@/components/admin/parts";
 import { PageHeader, SectionHeading } from "@/components/essential/layout/PageHeader";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
 import { Segmented } from "@/components/ui/segmented";
 import { adminAPI, type AdminStorage } from "@/lib/api/admin";
 import { cn } from "@/lib/utils";

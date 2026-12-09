@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Breadcrumbs as KitBreadcrumbs, type CrumbLink } from "@thry/ui/navigation/Breadcrumbs";
+import { Breadcrumbs as KitBreadcrumbs, type CrumbLink } from "@razzui/ui/navigation/Breadcrumbs";
 import { cn } from "@/lib/utils";
 
 export interface Crumb {

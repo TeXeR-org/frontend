@@ -9,9 +9,9 @@ import { bytes, count, date, dateTime, money, title } from "@/components/admin/f
 import { AdminLink, Country, Facts, LoadState, Pill, StatusPill, deviceLine, outcomeTone, planTone, useAdminBase, useAdminData } from "@/components/admin/parts";
 import { PageHeader, SectionHeading } from "@/components/essential/layout/PageHeader";
 import { ArrowLeft } from "@/components/icons";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
 import { asTime } from "@/lib/utils";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { adminAPI, type AdminAuditEvent, type AdminSession, type AdminUserDetail } from "@/lib/api/admin";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

@@ -2,7 +2,7 @@
 
 import { ArrowLeft, MessageSquare, Plus, Trash2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { cn, formatCount } from "@/lib/utils";
 import type { AssistantConversation } from "./history";
 

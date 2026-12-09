@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BrandMarks } from "@/components/BrandMarks";
 import { Loader2 } from "@/components/icons";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 
 /**
  * Link the project to a GitHub repository, then push and pull. The owner

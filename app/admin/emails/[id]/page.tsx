@@ -5,7 +5,7 @@ import { dateTime } from "@/components/admin/format";
 import { AdminLink, Facts, LoadState, useAdminData } from "@/components/admin/parts";
 import { PageHeader, SectionHeading } from "@/components/essential/layout/PageHeader";
 import { ArrowLeft } from "@/components/icons";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { adminAPI } from "@/lib/api/admin";
 import { EmailStatusPill, eventWords, kindWords } from "../email-status";
 

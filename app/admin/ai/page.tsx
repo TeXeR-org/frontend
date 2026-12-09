@@ -3,7 +3,7 @@
 import { BarList, ChartCard, DayChart, StatTile } from "@/components/admin/charts";
 import { bytes, count, title } from "@/components/admin/format";
 import { AdminLink, LoadState, Pill, planTone, useAdminData, useListParams } from "@/components/admin/parts";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
 import { PageHeader, SectionHeading } from "@/components/essential/layout/PageHeader";
 import { Segmented } from "@/components/ui/segmented";
 import { adminAPI, type AdminAi, type AdminPlatformAi } from "@/lib/api/admin";
@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { toast } from "@/lib/toast";
 import { Switch } from "@/components/ui/switch";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { useAdminMe } from "@/components/admin/AdminShell";
 import { modelName } from "@/lib/ai/model-name";
 

@@ -4,10 +4,10 @@ import { count, dateTime } from "@/components/admin/format";
 import { AdminLink, Country, LoadState, Pager, Pill, deviceLine, sortOf, sortParams, useAdminData, useListParams, useSearchBox } from "@/components/admin/parts";
 import { PageHeader } from "@/components/essential/layout/PageHeader";
 import { Search } from "@/components/icons";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
 import { Input } from "@/components/ui/input";
 import { Segmented } from "@/components/ui/segmented";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { adminAPI, type AdminSession } from "@/lib/api/admin";
 
 const COLUMNS: DataTableColumn<AdminSession>[] = [

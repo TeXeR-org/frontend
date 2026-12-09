@@ -1,9 +1,9 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
-import { Button as KitButton } from "@thry/ui/buttons/Button";
+import { Button as KitButton } from "@razzui/ui/buttons/Button";
 import { cn } from "@/lib/utils";
 
-/* TeXeR's Button, drawn by @thry/ui's: the same props the pages already pass (shadcn/ui's variant, size, and asChild), mapped onto the kit's emphases so every button in the app takes the kit's look at once. New code imports the kit's Button directly (@thry/ui/buttons/Button).
+/* TeXeR's Button, drawn by @razzui/ui's: the same props the pages already pass (shadcn/ui's variant, size, and asChild), mapped onto the kit's emphases so every button in the app takes the kit's look at once. New code imports the kit's Button directly (@razzui/ui/buttons/Button).
 
      default      primary   the one action a section leads with
      destructive  primary in the failure tone

@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { SectionHeading } from "@/components/essential/layout/PageHeader";
 import { Segmented } from "@/components/ui/segmented";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AiProviderSettings } from "@/components/editor/settings/AiProviderSettings";
 import { aiAPI, type AiUsageSummary } from "@/lib/api";

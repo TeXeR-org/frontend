@@ -8,7 +8,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Loader } from "@thry/ui/feedback/Loader";
+import { Loader } from "@razzui/ui/feedback/Loader";
 import { projectsAPI, type ProjectCollaborator, type ProjectCollaboratorUser, type ProjectInvitation } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { Avatar } from "@/components/people/Avatar";

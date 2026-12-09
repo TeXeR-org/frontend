@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { Avatar } from "@/components/people/Avatar";
 import { FileTypeIcon } from "@/components/editor/FileTypeIcon";
 import { HistoryDiff } from "@/components/editor/history/HistoryDiff";

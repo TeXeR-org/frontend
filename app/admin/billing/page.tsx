@@ -5,7 +5,7 @@ import { count, date, money, moneyShort, month, title } from "@/components/admin
 import { AdminLink, LoadState, Pager, Pill, planTone, sortOf, sortParams, useAdminData, useListParams, useSearchBox } from "@/components/admin/parts";
 import { PageHeader, SectionHeading } from "@/components/essential/layout/PageHeader";
 import { Search } from "@/components/icons";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
 import { Input } from "@/components/ui/input";
 import { Segmented } from "@/components/ui/segmented";
 import { adminAPI, type AdminPayment } from "@/lib/api/admin";

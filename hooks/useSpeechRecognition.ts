@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
-import { streamLevelSource, type LevelSource } from "@thry/ui/lib/voice";
+import { streamLevelSource, type LevelSource } from "@razzui/ui/lib/voice";
 import { aiAPI } from "@/lib/api";
 
 /**

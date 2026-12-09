@@ -28,14 +28,14 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Splitter } from "@thry/ui/layout/Splitter";
+import { Splitter } from "@razzui/ui/layout/Splitter";
 import { MarkdownRenderer } from "@/components/essential/pdf/MarkdownRenderer";
 import {
   extractImagesFromPdf,
   type ExtractedImage,
 } from "@/components/essential/pdf/PdfImageExtractor";
 import { cn } from "@/lib/utils";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 
 interface PDFWithMeta extends PDF {
   title?: string;

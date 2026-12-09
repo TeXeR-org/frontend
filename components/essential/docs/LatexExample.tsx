@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LatexCode } from "@/components/essential/LatexCode";
 import { CopyButton } from "@/components/ui/copy-button";
-import { Loader } from "@thry/ui/feedback/Loader";
+import { Loader } from "@razzui/ui/feedback/Loader";
 import { exampleDocument, renderLatexPreview } from "@/lib/latex/preview";
 import { cn } from "@/lib/utils";
 

@@ -6,7 +6,7 @@ import { AlertTriangle, Trash2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Loader } from "@thry/ui/feedback/Loader";
+import { Loader } from "@razzui/ui/feedback/Loader";
 import { usersAPI } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 

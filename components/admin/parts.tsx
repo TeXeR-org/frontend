@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import type { DataTableSort } from "@thry/ui/data-display/DataTable";
+import type { DataTableSort } from "@razzui/ui/data-display/DataTable";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "@/components/icons";
 import { ApiError } from "@/lib/api";

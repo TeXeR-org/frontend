@@ -5,7 +5,7 @@ import * as SeparatorPrimitive from "@radix-ui/react-separator";
 
 import { cn } from "@/lib/utils";
 
-/* A rule between groups in the color of @thry/ui's Divider (the kit's hairline, --line), horizontal or vertical as Radix's orientation says. */
+/* A rule between groups in the color of @razzui/ui's Divider (the kit's hairline, --line), horizontal or vertical as Radix's orientation says. */
 function Separator({ className, orientation = "horizontal", decorative = true, ...props }: React.ComponentProps<typeof SeparatorPrimitive.Root>) {
   return (
     <SeparatorPrimitive.Root

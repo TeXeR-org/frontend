@@ -13,13 +13,13 @@ import {
   type FieldValues,
 } from "react-hook-form"
 
-import { CircleAlert } from "@thry/ui/icons"
-import { fieldError } from "@thry/ui/inputs/Field"
+import { CircleAlert } from "@razzui/ui/icons"
+import { fieldError } from "@razzui/ui/inputs/Field"
 
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 
-/* react-hook-form's fields framed as @thry/ui's Field frames its controls: a column with the kit's gap, the label in the form-label style, the description in muted tiny type, and the error in the danger tone led by the kit's alert glyph (so it never reads by color alone), announced when it appears. The control is wired to both by ids, as before. */
+/* react-hook-form's fields framed as @razzui/ui's Field frames its controls: a column with the kit's gap, the label in the form-label style, the description in muted tiny type, and the error in the danger tone led by the kit's alert glyph (so it never reads by color alone), announced when it appears. The control is wired to both by ids, as before. */
 const Form = FormProvider
 
 type FormFieldContextValue<

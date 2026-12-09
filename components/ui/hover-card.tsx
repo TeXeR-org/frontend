@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
-import { HOVER_CARD_CLOSE_DELAY, HOVER_CARD_OPEN_DELAY, hoverCardSurface } from "@thry/ui/overlays/HoverCard";
-import { cn } from "@thry/ui/lib/utils";
+import { HOVER_CARD_CLOSE_DELAY, HOVER_CARD_OPEN_DELAY, hoverCardSurface } from "@razzui/ui/overlays/HoverCard";
+import { cn } from "@razzui/ui/lib/utils";
 import { LayerPortalContext, useAnchorRef, useLayerPortalState } from "@/components/ui/popover";
 
-/* The app's HoverCard keeps shadcn/ui's Radix parts and draws the kit's HoverCard (@thry/ui/overlays/HoverCard): its surface (hoverCardSurface, the popover fill under the glass blur, a line edge, the popover corner and shadow, the floating motion), 16px padding, 288px wide (the kit's md), 6px from the trigger, aligned to the start, with the kit's timing of one second to open and 150ms to close. It portals into a containing native dialog as the kit's does. */
+/* The app's HoverCard keeps shadcn/ui's Radix parts and draws the kit's HoverCard (@razzui/ui/overlays/HoverCard): its surface (hoverCardSurface, the popover fill under the glass blur, a line edge, the popover corner and shadow, the floating motion), 16px padding, 288px wide (the kit's md), 6px from the trigger, aligned to the start, with the kit's timing of one second to open and 150ms to close. It portals into a containing native dialog as the kit's does. */
 
 function HoverCard({
   openDelay = HOVER_CARD_OPEN_DELAY,

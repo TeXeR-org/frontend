@@ -5,7 +5,7 @@ import * as SliderPrimitive from "@radix-ui/react-slider";
 
 import { cn } from "@/lib/utils";
 
-/* @thry/ui's lit Slider on Radix's behavior, so the pages keep shadcn/ui's API (an array value, onValueChange, and several thumbs for a range). The look is the kit's: a 4px recessed well in the field's color, filled in the ink up to the value, and a 14px raised thumb lit like a button whose drop deepens under the pointer and flattens while held. A focused thumb changes only its border color. */
+/* @razzui/ui's lit Slider on Radix's behavior, so the pages keep shadcn/ui's API (an array value, onValueChange, and several thumbs for a range). The look is the kit's: a 4px recessed well in the field's color, filled in the ink up to the value, and a 14px raised thumb lit like a button whose drop deepens under the pointer and flattens while held. A focused thumb changes only its border color. */
 function Slider({ className, defaultValue, value, min = 0, max = 100, ...props }: React.ComponentProps<typeof SliderPrimitive.Root>) {
   const values = React.useMemo(() => (Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min, max]), [value, defaultValue, min, max]);
 

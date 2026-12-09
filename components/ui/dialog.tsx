@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X as XIcon } from "@thry/ui/icons";
-import { Button as KitButton } from "@thry/ui/buttons/Button";
-import { cn } from "@thry/ui/lib/utils";
+import { X as XIcon } from "@razzui/ui/icons";
+import { Button as KitButton } from "@razzui/ui/buttons/Button";
+import { cn } from "@razzui/ui/lib/utils";
 
-/* The app's Dialog keeps shadcn/ui's Radix parts and draws the kit's Dialog (Modal's plain layout, @thry/ui/overlays/Modal): one undivided surface on the dialog fill, a 1px line edge, the surface corner, the modal shadow, the title and description at the top, and the actions at the bottom right. The backdrop is the kit's overlay color under its blur. New code uses the kit's Dialog or Modal directly. */
+/* The app's Dialog keeps shadcn/ui's Radix parts and draws the kit's Dialog (Modal's plain layout, @razzui/ui/overlays/Modal): one undivided surface on the dialog fill, a 1px line edge, the surface corner, the modal shadow, the title and description at the top, and the actions at the bottom right. The backdrop is the kit's overlay color under its blur. New code uses the kit's Dialog or Modal directly. */
 
 /* The kit's backdrop (dialog::backdrop in kit.css): the overlay color under the overlay blur, fading with its dialog. */
 const dialogOverlayClass =

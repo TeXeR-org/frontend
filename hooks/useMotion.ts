@@ -1,6 +1,6 @@
 "use client";
 
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 import type { MotionLevel, MotionPreference } from "@/lib/appearance";
 
 /*

@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
-import { Button as KitButton } from "@thry/ui/buttons/Button";
-import { cn } from "@thry/ui/lib/utils";
+import { Button as KitButton } from "@razzui/ui/buttons/Button";
+import { cn } from "@razzui/ui/lib/utils";
 import {
   dialogContentClass,
   dialogDescriptionClass,
@@ -15,7 +15,7 @@ import {
   nudgeDialog,
 } from "@/components/ui/dialog";
 
-/* The app's AlertDialog keeps shadcn/ui's Radix parts and draws the kit's ConfirmDialog (@thry/ui/overlays/Confirm): the kit's plain Dialog surface, waiting for a decision, so a press outside nudges it instead of closing it (Escape still closes it), with a quiet Cancel and a raised confirm button, which turns primary in the failure tone when the page marks it destructive. */
+/* The app's AlertDialog keeps shadcn/ui's Radix parts and draws the kit's ConfirmDialog (@razzui/ui/overlays/Confirm): the kit's plain Dialog surface, waiting for a decision, so a press outside nudges it instead of closing it (Escape still closes it), with a quiet Cancel and a raised confirm button, which turns primary in the failure tone when the page marks it destructive. */
 
 function AlertDialog({ ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;

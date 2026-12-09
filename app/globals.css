@@ -1,6 +1,6 @@
 @import "tailwindcss";
-/* Thry's component kit (@thry/ui): its tokens, palettes, shared classes, and keyframes, and a @source so Tailwind reads its classes. It comes before TeXeR's own definitions, so where both name a token, TeXeR's value stands. */
-@import "@thry/ui/styles.css";
+/* The component kit, RazzUI (@razzui/ui): its tokens, palettes, shared classes, and keyframes, and a @source so Tailwind reads its classes. It comes before TeXeR's own definitions, so where both name a token, TeXeR's value stands. */
+@import "@razzui/ui/styles.css";
 @import "tw-animate-css";
 
 /*

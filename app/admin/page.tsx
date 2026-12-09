@@ -7,7 +7,7 @@ import { AdminLink, Country, LoadState, Pill, StatusPill, outcomeTone, useAdminD
 import { PageHeader } from "@/components/essential/layout/PageHeader";
 import { ArrowRight } from "@/components/icons";
 import { Segmented } from "@/components/ui/segmented";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { adminAPI, type DayCount, type Tally } from "@/lib/api/admin";
 import { cn } from "@/lib/utils";
 

@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
-import { portalTargetFor } from "@thry/ui/overlays/Popover";
-import { cn } from "@thry/ui/lib/utils";
+import { portalTargetFor } from "@razzui/ui/overlays/Popover";
+import { cn } from "@razzui/ui/lib/utils";
 import { composeRefs } from "@/lib/compose-refs";
 
-/* The app's Popover keeps shadcn/ui's Radix parts and draws the kit's Popover (@thry/ui/overlays/Popover): the shared popover surface (.popover-surface: the translucent popover fill under the glass blur, the glass edge, the lifted shadow), the card corner and card padding for a card of content, the popover corner for a flush tray (p-0), and the kit's floating motion, a fade and a slight growth from the trigger's side. It opens 6px from its trigger, aligned to the start, and portals into a containing native dialog as the kit's layers do. */
+/* The app's Popover keeps shadcn/ui's Radix parts and draws the kit's Popover (@razzui/ui/overlays/Popover): the shared popover surface (.popover-surface: the translucent popover fill under the glass blur, the glass edge, the lifted shadow), the card corner and card padding for a card of content, the popover corner for a flush tray (p-0), and the kit's floating motion, a fade and a slight growth from the trigger's side. It opens 6px from its trigger, aligned to the start, and portals into a containing native dialog as the kit's layers do. */
 
 /* Where a layer anchored at a trigger portals, as the kit decides it (portalTargetFor): the native dialog that holds the trigger, so the layer joins that dialog's top layer, else the fullscreen element that holds it, else the body. The root keeps it; the trigger reports itself through anchor; the root refreshes it on every open, since the trigger may have moved. */
 type LayerPortal = {

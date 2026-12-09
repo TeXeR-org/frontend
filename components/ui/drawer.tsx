@@ -2,9 +2,9 @@
 
 import * as React from "react";
 import { Drawer as DrawerPrimitive } from "vaul";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
-/* The app's Drawer keeps vaul's draggable sheet and draws the kit's Drawer (@thry/ui/overlays/Drawer): the dialog fill, a line edge on the inner side only, the card corner on the free edge, the modal shadow, the kit's grip on a bottom sheet, and the kit's backdrop. vaul keeps its slide, timed by the kit's --pane-motion-duration and --motion-ease. New code uses the kit's Drawer directly. */
+/* The app's Drawer keeps vaul's draggable sheet and draws the kit's Drawer (@razzui/ui/overlays/Drawer): the dialog fill, a line edge on the inner side only, the card corner on the free edge, the modal shadow, the kit's grip on a bottom sheet, and the kit's backdrop. vaul keeps its slide, timed by the kit's --pane-motion-duration and --motion-ease. New code uses the kit's Drawer directly. */
 
 function Drawer({ onOpenChange, open, ...props }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
   // Closes the drawer when the viewport grows past the md breakpoint (768px).

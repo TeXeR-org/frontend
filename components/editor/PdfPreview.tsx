@@ -19,8 +19,8 @@ import { findBibEntry, isBibliographyCallSite } from "@/lib/bib-jump";
 import { toast } from "@/lib/toast";
 
 import type { BuildKey } from "@/hooks/useCompile";
-import { BusyButton, useBusyState } from "@thry/ui/buttons/BusyButton";
-import { Loader } from "@thry/ui/feedback/Loader";
+import { BusyButton, useBusyState } from "@razzui/ui/buttons/BusyButton";
+import { Loader } from "@razzui/ui/feedback/Loader";
 
 
 /** PDF source: either a URL string or raw binary data for react-pdf */

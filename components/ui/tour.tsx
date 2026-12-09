@@ -1,10 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Tour as KitTour } from "@thry/ui/overlays/Tour";
+import { Tour as KitTour } from "@razzui/ui/overlays/Tour";
 
 /**
- * A guided tour, drawn by @thry/ui's Tour: a short run of cards, each pointing at one part of the page while the rest dims behind a spotlight, the card beside what it describes and inside the window. It can always be left: the close button, "Skip", and Escape all end it. TeXeR's interface stays: onClose when the reader leaves early or finishes.
+ * A guided tour, drawn by @razzui/ui's Tour: a short run of cards, each pointing at one part of the page while the rest dims behind a spotlight, the card beside what it describes and inside the window. It can always be left: the close button, "Skip", and Escape all end it. TeXeR's interface stays: onClose when the reader leaves early or finishes.
  */
 export interface TourStep {
   id: string;

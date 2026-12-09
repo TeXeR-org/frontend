@@ -12,9 +12,9 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { useAuth } from "@/lib/auth-context";
 import { apiKeysAPI } from "@/lib/api";
 import { ConnectedApps } from "@/components/essential/settings/ConnectedApps";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
 import { asTime } from "@/lib/utils";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 
 /** Settings, API and apps: the account's API keys (made, renamed, and deleted here, each shown in full once when it is made) and the AI tools connected to the account over MCP. */
 export function DeveloperSettings() {

@@ -5,7 +5,7 @@ import { ArrowUp, Check, Plus, Square, Type } from "@/components/icons";
 import { FileTypeIcon } from "@/components/editor/FileTypeIcon";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { VoiceButton } from "@thry/ui/voice/VoiceButton";
+import { VoiceButton } from "@razzui/ui/voice/VoiceButton";
 import { DictationBar } from "@/components/editor/assistant/DictationBar";
 import { cancelDictation, dismissDictationError, useDictationState, type DictationOptions } from "@/hooks/useSpeechRecognition";
 import { cn } from "@/lib/utils";

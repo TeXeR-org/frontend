@@ -19,9 +19,9 @@ import {
 } from "@/components/ui/card"
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton"
 import { Button } from "@/components/ui/button"
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
 import { asTime } from "@/lib/utils";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime"
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime"
 import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
 import { siteConfig } from "@/config/site"

@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { LayerPortalContext, floatingShift, useAnchorRef, useLayerPortalState } from "@/components/ui/popover";
 
-/* The app's Tooltip keeps shadcn/ui's Radix parts and draws the kit's Tooltip (@thry/ui/overlays/Tooltip): a small label on the popover fill under the glass blur, a line edge, the popover corner and shadow, tiny type, no arrow, 6px from its trigger, fading and growing in from the trigger's side. It keeps the kit's timing: a 500ms delay, skipped for 300ms after one closes, so moving along a toolbar shows each label at once. It portals into a containing native dialog as the kit's does. */
+/* The app's Tooltip keeps shadcn/ui's Radix parts and draws the kit's Tooltip (@razzui/ui/overlays/Tooltip): a small label on the popover fill under the glass blur, a line edge, the popover corner and shadow, tiny type, no arrow, 6px from its trigger, fading and growing in from the trigger's side. It keeps the kit's timing: a 500ms delay, skipped for 300ms after one closes, so moving along a toolbar shows each label at once. It portals into a containing native dialog as the kit's does. */
 
 /* Whether a TooltipProvider is above, so a Tooltip outside one brings its own and a page's provider keeps its delay. */
 const ProvidedContext = React.createContext(false);

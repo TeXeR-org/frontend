@@ -6,10 +6,10 @@ import { Sparkles, Trash } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CopyButton } from "@/components/ui/copy-button";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
 import { asTime } from "@/lib/utils";
 import { Segmented } from "@/components/ui/segmented";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { oauthAPI, type ConnectedApp } from "@/lib/api";
 import { MCP_URL } from "@/lib/site-urls";
 

@@ -9,7 +9,7 @@ import { Avatar } from "@/components/people/Avatar";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
 import { TexTokens } from "@/components/ui/tex-code";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { useMotion } from "@/hooks/useMotion";
 import type { CommentThread } from "@/lib/api/collab";
 import { tokenizeTex, tokenizeTexLine } from "@/lib/tex-highlight";

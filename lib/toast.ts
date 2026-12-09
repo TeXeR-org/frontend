@@ -1,6 +1,6 @@
-import { dismissToast, toast as kitToast, updateToast, type ToastInput } from "@thry/ui/feedback/Toast";
+import { dismissToast, toast as kitToast, updateToast, type ToastInput } from "@razzui/ui/feedback/Toast";
 
-/* TeXeR's toasts, drawn by @thry/ui's Toaster (components/ui/sonner.tsx mounts it at the top). Keeps the call shape the pages used with sonner: toast.success("Saved", { description }), toast.loading("Importing…") whose id a later toast.success(…, { id }) updates in place, and toast.dismiss(id). */
+/* TeXeR's toasts, drawn by @razzui/ui's Toaster (components/ui/sonner.tsx mounts it at the top). Keeps the call shape the pages used with sonner: toast.success("Saved", { description }), toast.loading("Importing…") whose id a later toast.success(…, { id }) updates in place, and toast.dismiss(id). */
 type Id = string | number;
 type Options = Omit<ToastInput, "title" | "tone"> & { id?: Id };
 

@@ -6,7 +6,7 @@ export const SKELETON_DELAY_MS = 300;
 /* The delay as classes: the breathing (globals.css skeleton-breathe, between half and full strength) starts after the delay, and above it a stepped fade holds the block fully transparent until then. Under Off motion only the delay stays. */
 export const skeletonDelay = "[animation:skeleton-breathe_2s_ease-in-out_300ms_infinite_backwards,message-fade-in_300ms_step-end] motion-off:[animation:message-fade-in_300ms_step-end]";
 
-/* The one placeholder block, drawn as Thry's: @thry/ui's skeleton block (the leaf radius) behind the delay above, filled with a faint tint of the text color, so it reads on a card as well as on the page. It keeps TeXeR's interface: every div prop passes through (a style width, a data attribute). */
+/* The one placeholder block, drawn as Thry's: @razzui/ui's skeleton block (the leaf radius) behind the delay above, filled with a faint tint of the text color, so it reads on a card as well as on the page. It keeps TeXeR's interface: every div prop passes through (a style width, a data attribute). */
 function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

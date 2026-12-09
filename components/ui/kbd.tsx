@@ -3,7 +3,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { formatShortcut, usePlatform } from "@/lib/keys";
 import { cn } from "@/lib/utils";
-import { searchTriggerShortcut } from "@thry/ui/foundations/Shortcut";
+import { searchTriggerShortcut } from "@razzui/ui/foundations/Shortcut";
 
 /* The keycap, drawn as the kit's (foundations/Shortcut: muted, a hairline edge at the inset radius), centered inline where a key sits beside text. */
 export const kbdClass = cn("inline-flex shrink-0 items-center justify-center whitespace-nowrap", searchTriggerShortcut);
